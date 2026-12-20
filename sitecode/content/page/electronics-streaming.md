@@ -4,7 +4,7 @@ subtitle: Repair and build work, live
 comments: false
 ---
 
-The bench is going on camera. Board repair is oddly watchable — a dead device comes in,
+The bench is on camera. Board repair is oddly watchable — a dead device comes in,
 you find the one failed part under the scope, and it comes back to life. The build projects
 too. It's the kind of work that's more fun to share than to do alone.
 
@@ -12,14 +12,16 @@ too. It's the kind of work that's more fun to share than to do alone.
 - **Twitch:** [twitch.tv/iammrcupp](https://www.twitch.tv/iammrcupp)
 - **YouTube:** [youtube.com/@IamMrCupp](https://www.youtube.com/@IamMrCupp)
 
-Both under my own handle for now — if the bench work ends up wanting its own channel, it'll
-get one, and I'll say so here. I may simulcast to another service if it makes sense; same
-rule, it gets listed here when it's real. **Follow on either and you'll know when the first
-one goes live.** No schedule yet.
+Both under my own handle for now, live on both at once — if the bench work ends up wanting
+its own channel, it'll get one, and I'll say so here. **Follow on either and you'll know
+when I go live.** No fixed schedule yet.
 
 ### What a stream looks like
-The feed runs through [benchhud](/page/benchhud/), the heads-up display I built for the
-bench, so you see what I'm seeing:
+The stream runs on [Castwright](/page/castwright/), the streaming software I built for this
+bench so a dead camera or a hung overlay never takes the stream down, with
+[duplexchat](/page/duplexchat/) putting Twitch and YouTube chat in one place so I can answer
+both. The picture comes from [benchhud](/page/benchhud/), the heads-up display I built for
+the bench, so you see what I'm seeing:
 
 - **The scope**, at working magnification, with the **thermal overlay** registered on top
   of it — so when a shorted part starts cooking, it lights up on the board, labelled with
@@ -45,6 +47,6 @@ What you'll see is a board, a job number, and the work.
 The best way to support this is to **send in a board** — a repair job pays for the next
 roll of wick and it's a stream at the same time. If you just want to say thanks:
 
-- [Ko-fi](https://ko-fi.com/IamMrCupp) · [Buy Me a Coffee](https://buymeacoffee.com/IamMrCupp)
+- [Patreon](https://www.patreon.com/cw/IamMrCupp) · [Ko-fi](https://ko-fi.com/IamMrCupp) · [Buy Me a Coffee](https://buymeacoffee.com/IamMrCupp)
 - The gear list on [The Bench](/page/electronics-bench/) carries affiliate links — buying
   through them costs you nothing extra and sends a little back here.

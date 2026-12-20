@@ -39,7 +39,8 @@ The panels that matter:
   minipro. A backup is two reads that must match, and every dump is filed with the job.
 - **Repair jobs** — a local-first log of what's on the bench. One button attaches the
   current scope frame, thermal frame, and meter readings to the job timeline; an
-  over-current trip logs itself. Export a customer-facing report when the job's done.
+  over-current trip logs itself. Notes can be edited after they're added. Export a
+  customer-facing report when the job's done.
   `benchhud job new`, `select`, and `set` do the same from a terminal, so the job card on
   stream doesn't need a walk to the bench.
 - **Ticket import** — optionally pull the open queue from
@@ -61,7 +62,7 @@ The panels that matter:
   never reads it.
   [How it works](https://github.com/IamMrCupp/benchhud/blob/main/docs/CHIPS.md).
 - **Tool launcher** — one-click into the repair tools already on the machine, from a dock
-  along the bottom of the window.
+  along the bottom of the window. It finds [burnwright](/page/burnwright/) on its own.
 - **OBS scenes** — tools with windows of their own, like PulseView or OpenBoardView, each
   get a scene on stream. The Tools dock shows which scene is live and switches it, so
   showing a tool doesn't mean a trip to OBS and back. Optionally, a tool brings its own
@@ -71,8 +72,10 @@ The panels that matter:
 - **Terminal** — a shell in a panel, and optionally on stream as a read-only source with a
   pause button for anything private.
 
-It composites the whole thing to a virtual camera, so OBS grabs it as a normal source —
-and the meter, power graph, job card, and a now-playing banner are each served as their own
+It composites the whole thing to a virtual camera, so the streaming app grabs it as a normal
+camera source — OBS, or [Castwright](/page/castwright/), which runs the bench stream now. The
+camera feed is written on its own thread, so a busy window can't stall it long enough for
+OBS to time out. The meter, power graph, job card, and a now-playing banner are each served as their own
 transparent browser source, so every panel can sit anywhere in the scene. None of them ever
 shows the customer. That's the other half of the point: it's built to power board-repair
 streams, not just my own bench.
@@ -82,7 +85,9 @@ temperatures, and virtual-camera output into OBS all run on Ubuntu, and macOS vi
 output is verified on real hardware too. Windows has a virtual camera now as well — the
 installer ships and registers one — and on CI's Windows runner a DirectShow reader gets the
 HUD's picture back byte for byte. No Windows bench has run it yet, and nobody has watched it
-in OBS there. Releases land often — expect the odd rough edge.
+in OBS there. Releases land often — expect the odd rough edge. benchhud tells you when a
+newer one is out, in the status bar or from Help → Check for updates, but never installs
+anything itself, so nothing changes under a live stream.
 
 It also matches [burnwright](/page/burnwright/) now — same palette, same panel look — so
 the two desktop apps on the bench read as one kit. Dark by default, light if you'd rather,

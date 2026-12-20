@@ -35,6 +35,15 @@ It's early, but there's a real screen now:
   or all-zeros chip ID gets called what it usually is: no chip in the socket.
 - **A hex editor**, virtualised so a big image doesn't choke it. Raw binary and Intel HEX
   load and save, and it asks before a read you never saved gets thrown away.
+- **Auto chip ID** for 25-series SPI flash. It reads the chip's ID and lists every part that
+  answers with it, so you're not scrolling minipro's list to find the one in the socket.
+- **Inspect.** Scan a dump for the formats inside it — file systems, compressed data, boot
+  images — and the hex editor jumps to the one you pick. A strip shows how random each
+  stretch looks: flat where it's erased, at the top where it's compressed or encrypted.
+  Under it, the text in the dump — version banners, boot arguments, URLs — with a filter.
+  It runs in a second copy of burnwright, so a corrupt dump that trips the scanner can't
+  take the window down, and it'll save what it finds as a file of its own. It doesn't
+  unpack anything, and like the rest it's only met test images so far.
 - **Linux udev rules** ship with the `.deb`, for the XGecu programmers and the CH341A, so a
   plugged-in programmer just works. The AppImage needs them copied in once.
 - **Light and dark**, following the system or held to one. You can also drop your own
@@ -84,7 +93,8 @@ on air without showing what it shouldn't.
   the programmer, the chip, the operation, and a progress bar, on a transparent background
   that layers over a camera. It gets a fixed list of fields and nothing else — never a file
   path, the log, or the image. So the card says *that* a write failed, not why; the why
-  stays in the app. Off until you turn it on, and it only listens on the same computer.
+  stays in the app. It only shows while a programmer is connected. Off until you turn it
+  on, and it only listens on the same computer.
 - **Hide file paths.** To capture the whole window instead, one switch makes every file path
   read `[hidden]` — in the log, minipro's and flashrom's command lines, error messages, and
   both benches.
