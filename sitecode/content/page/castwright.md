@@ -9,8 +9,9 @@ comments: false
 - Engine: [castwright/castwright](https://github.com/castwright/castwright)
   (AGPL-3.0-or-later; the plugin API is MIT OR Apache-2.0)
 - Booth: [castwright/booth](https://github.com/castwright/booth) (AGPL-3.0-or-later)
-- Plugins: [duplexchat](/page/duplexchat/) and
-  [announcer](https://github.com/castwright/announcer) (both MIT)
+- Plugins: [Chatwright](/page/chatwright/) and
+  [Announcewright](https://github.com/castwright/announcewright) (both MIT),
+  [Spritewright](https://github.com/castwright/spritewright) (AGPL-3.0)
 - Write-up: [Castwright: Streaming Software That Stays Up](/post/2026-12-20-castwright/)
 
 ### About
@@ -55,13 +56,21 @@ Linux, Metal on macOS), and a tokio/axum WebSocket control API.
   Qt (PySide6) app with scenes, a scene editor with camera controls, the mixer, preview,
   docks, chat, a hit list, polls, stats and a plugin manager. It runs no media itself; it
   connects to an engine on this machine or another.
-- **[duplexchat](/page/duplexchat/)** — chat that goes both ways, Twitch and YouTube in one
-  feed with a dock you can reply from. Castwright doesn't read chat itself; duplexchat does
+- **[Chatwright](/page/chatwright/)** — chat that goes both ways, Twitch and YouTube in one
+  feed with a dock you can reply from. Castwright doesn't read chat itself; Chatwright does
   it for it.
-- **[announcer](https://github.com/castwright/announcer)** — one "I'm live" message to
+- **[Announcewright](https://github.com/castwright/announcewright)** — one "I'm live" message to
   Discord, Bluesky, Threads, Facebook, Instagram, Twitch and YouTube chat at once, with a
   preview per platform and a retry for any post that didn't land. Secrets stay in the OS
   keyring. It runs as a Castwright plugin or on its own.
+- **[Spritewright](https://github.com/castwright/spritewright)** — chat avatars that walk
+  around on stream. Viewers get one when they chat, dress it with `!avatar` and `!color`, and
+  a raid walks in from the left with its party behind it. A Linux-friendly stand-in for
+  Stream Avatars, as a Castwright plugin or next to OBS with Chatwright. New.
+- **[Questwright](https://github.com/castwright/questwright)** — an idle RPG your viewers play
+  while they watch, with the same hero on Twitch, YouTube, Kick, Discord and IRC. It's the
+  game out of [annoybots](/page/annoybots/), split off to grow up on its own. Early, and not
+  stream-ready yet.
 
 ### Against OBS
 I ran OBS and Castwright head to head on the bench — same scenes, same encode, same

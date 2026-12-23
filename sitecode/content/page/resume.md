@@ -127,7 +127,7 @@ engineering and led directly back into infrastructure work.
   source and plugin supervised as its own process, encode-once multistream fan-out with
   per-destination buffering, a scoped WebSocket API with obs-websocket compatibility, and OBS
   scene import. A Qt (PySide6) control app and Go plugins for chat
-  ([duplexchat](/page/duplexchat/)) and go-live announcements. Benchmarked head to head
+  ([Chatwright](/page/chatwright/)) and go-live announcements. Benchmarked head to head
   against OBS on the same hardware; runs a live Twitch and YouTube stream. AGPL-3.0.
 - **[Audiophore](/page/audiophore/)** (Rust) — engine bridging VJ audio analysis
   (Synesthesia OSC) to real-time lighting across Hue, WLED, DMX / Art-Net, sACN / E1.31,

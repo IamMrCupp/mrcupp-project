@@ -49,8 +49,15 @@ The bench streams live, and it runs on software built for it.
 - [Castwright](/page/castwright/) — live streaming and production built around one rule: the
   stream stays up. Every source is its own process, one encode fans out to every platform,
   and it imports from OBS. Engine, desktop booth, and plugins. Pre-1.0, and in use.
-- [duplexchat](/page/duplexchat/) — Twitch and YouTube chat in one feed, with a dock to
+- [Chatwright](/page/chatwright/) — Twitch and YouTube chat in one feed, with a dock to
   answer both from. One small executable; runs with OBS or as a Castwright plugin.
+- [Announcewright](https://github.com/castwright/announcewright) — one "I'm live" message to
+  Discord, Bluesky, Threads, Facebook, Instagram, Twitch and YouTube, with a retry for
+  whatever didn't land.
+- [Spritewright](https://github.com/castwright/spritewright) — chat avatars that walk around
+  on stream, on Linux too. New.
+- [Questwright](https://github.com/castwright/questwright) — an idle RPG viewers play while
+  they watch, grown out of annoybots. Early — not stream-ready yet.
 
 ### 3D printing & making
 - [3D Printer Models](/page/3d-printer-models/) — thirty-eight printable models, kept as source

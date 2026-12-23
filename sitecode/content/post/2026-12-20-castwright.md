@@ -45,11 +45,13 @@ ran at 43% CPU with Castwright, against 66% with OBS.
 - **[castwright](https://github.com/castwright/castwright)** — the engine. Rust on GStreamer,
   with a wgpu compositor.
 - **[booth](https://github.com/castwright/booth)** — the desktop app you run the show from.
-- **[duplexchat](/page/duplexchat/)** — Twitch and YouTube chat in one feed, with a dock to
+- **[Chatwright](/page/chatwright/)** — Twitch and YouTube chat in one feed, with a dock to
   answer both. It's the Go port of my [multichat](/page/multichat/) fork, and Castwright's chat
   plugin.
-- **[announcer](https://github.com/castwright/announcer)** — one "I'm live" post to Discord,
+- **[Announcewright](https://github.com/castwright/announcewright)** — one "I'm live" post to Discord,
   Bluesky, Threads, Facebook, Instagram, Twitch and YouTube chat at once.
+- **[Spritewright](https://github.com/castwright/spritewright)** — chat avatars that walk
+  around on stream. Brand new.
 
 Plugins are separate programs with their own scoped tokens, so a plugin that falls over can't
 take the stream down either.

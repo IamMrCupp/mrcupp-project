@@ -49,9 +49,16 @@ It's early, but there's a real screen now:
 - **Light and dark**, following the system or held to one. You can also drop your own
   colour themes into a folder as small JSON files, and **Save as theme** starts one from
   whatever look is on screen.
+- **Text size**, 100% to 200%, so the window reads when it's captured into a stream. 125% is a
+  good start at 1080p.
+- **Picks up where you left off.** After a restart, the last chip is selected again and the
+  last file reopens, as long as it hasn't changed on disk. Edits you never saved don't come
+  back, and the log says so.
 
-**One honest caveat:** the chip side of all that is tested against a fake minipro. burnwright hasn't read
-or written a real chip yet, so treat a write as unproven until it has. It's main (code)
+**One honest caveat:** no chip has been read or written through burnwright yet. A real T48 and
+a real T76 have been found, identified, and run through chip checks and reads on macOS, but
+with an empty socket — so treat a write as unproven until one's been done. No programmer's been
+tried on Linux or Windows. It's main (code)
 memory only for now — no EEPROM data memory, no fuses.
 
 ### Help test it
@@ -110,7 +117,7 @@ today's minipro behaviour. An EC can't skip it at all.
 
 ### The T76
 The T76 runs on its own bundled build of minipro, newer than the one the other programmers
-use. It hasn't been through the app on a real T76 yet.
+use. A real T76 has been through the app on macOS, with nothing in the socket so far.
 
 It also needs a file burnwright won't give you. The T76 keeps no chip support of its own —
 before every operation, minipro loads the bitstream for that chip family from

@@ -19,7 +19,7 @@ when I go live.** No fixed schedule yet.
 ### What a stream looks like
 The stream runs on [Castwright](/page/castwright/), the streaming software I built for this
 bench so a dead camera or a hung overlay never takes the stream down, with
-[duplexchat](/page/duplexchat/) putting Twitch and YouTube chat in one place so I can answer
+[Chatwright](/page/chatwright/) putting Twitch and YouTube chat in one place so I can answer
 both. The picture comes from [benchhud](/page/benchhud/), the heads-up display I built for
 the bench, so you see what I'm seeing:
 
