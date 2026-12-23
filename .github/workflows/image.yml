@@ -1,13 +1,26 @@
 name: image
 
-# Release-driven: a v* tag (cut by release-please) builds a multi-arch image and
-# pushes both :vX.Y.Z and a mutable :latest tag to GHCR. Flux's ImagePolicy in
-# cluster-management tracks :latest (digestReflectionPolicy: Always) and rolls the
-# deployment by rewriting its image digest. Mutable tag, NOT :v* semver — flux
-# v1.1.1's setter only rewrites the digest portion of a tag@digest ref, never the tag.
+# Merging to master publishes the site: it builds the image and moves :latest, and Flux
+# rolls out whatever :latest points to. The PR checks (pr.yml) are required, so they've
+# already passed on this exact code.
+#
+# A v* tag (cut by release-please) only stores a numbered copy. It must not move :latest:
+# by then master may be ahead of it, and that would put an older site back.
 on:
   push:
+    branches: [master]
+    # Everything that ends up in the image. Tags ignore this list.
+    paths:
+      - site/**
+      - Dockerfile
+      - .dockerignore
+      - .github/workflows/image.yml
     tags: ['v*']
+
+# One build of master at a time, so an older one can't finish last. If several merges are
+# waiting, only the newest is built, and it includes the others.
+concurrency:
+  group: image-${{ github.ref }}
 
 permissions:
   contents: read
@@ -43,6 +56,4 @@ jobs:
           target: prod
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: |
-            ${{ env.IMAGE }}:${{ github.ref_name }}
-            ${{ env.IMAGE }}:latest
+          tags: ${{ env.IMAGE }}:${{ github.ref_type == 'tag' && github.ref_name || 'latest' }}
