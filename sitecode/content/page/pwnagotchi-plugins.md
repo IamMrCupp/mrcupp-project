@@ -2,6 +2,10 @@
 title: pwnagotchi plugins
 subtitle: Two small plugins for the jayofelony image
 comments: false
+project:
+  group: bots
+  order: 2
+  summary: "two small plugins for the little Wi-Fi-handshake Tamagotchi: an age readout the current image lost, and a pcap cleaner."
 ---
 
 ### Links

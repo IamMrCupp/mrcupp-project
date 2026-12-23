@@ -2,6 +2,10 @@
 title: Chatwright
 subtitle: Stream chat that goes both ways — read it on the overlay, answer it from the dock
 comments: false
+project:
+  group: streaming
+  order: 2
+  summary: "Twitch and YouTube chat in one feed, with a dock to answer both from. One small executable; runs with OBS or as a Castwright plugin."
 ---
 
 ### Links

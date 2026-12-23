@@ -2,6 +2,10 @@
 title: bench-recon
 subtitle: A system of record for hardware pentest engagements
 comments: false
+project:
+  group: electronics
+  order: 4
+  summary: "the system of record for hardware pentest engagements. LAN-only, installs switched off, and benchhud only ever sees a ref."
 ---
 
 ### Links

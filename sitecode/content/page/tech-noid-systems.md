@@ -2,6 +2,11 @@
 title: Tech-Noid Systems
 subtitle: Bass Music & Visual Collective
 comments: false
+project:
+  group: music
+  order: 1
+  summary: "my bass music and visual collective: a soundsystem, live shows, streaming, and the tooling behind the feed."
+  menu: true
 ---
 
 {{< figure src="/img/TechnoidSystemsGrayscale.png" class="project-logo tns-blue" alt="Tech-Noid Systems" >}}

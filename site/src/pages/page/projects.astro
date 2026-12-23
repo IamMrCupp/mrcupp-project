@@ -1,0 +1,27 @@
+---
+// The words at the top come from projects.md. The list builds itself: see lib/projects.ts.
+import { getEntry } from 'astro:content';
+import GithubSlugger from 'github-slugger';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Entry from '../../layouts/Entry.astro';
+import { curly } from '../../lib/format.mjs';
+import { getProjectGroups } from '../../lib/projects';
+
+const slugger = new GithubSlugger();
+const groups = await getProjectGroups();
+// Group intros can hold [links](https://...). Split them into text and links.
+const pieces = (text: string) => curly(text).split(/(\[[^\]]+\]\([^)]+\))/).map((piece) => {
+  const link = piece.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+  return link ? { text: link[1], href: link[2] } : { text: piece, href: undefined };
+});
+---
+
+<Entry entry={(await getEntry('page', 'projects'))!}>
+  {groups.map(({ title, intro, projects }) => (
+    <section>
+      <h3 id={slugger.slug(title)}>{title}</h3>
+      {intro && <p>{pieces(intro).map(({ text, href }) => (href ? <a href={href}>{text}</a> : text))}</p>}
+      <div class="project-grid">{projects.map((project) => <ProjectCard project={project} />)}</div>
+    </section>
+  ))}
+</Entry>

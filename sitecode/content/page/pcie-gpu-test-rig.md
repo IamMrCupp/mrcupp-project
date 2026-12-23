@@ -3,6 +3,10 @@ title: PCIe GPU Test Rig
 subtitle: A fused, switched, metered 12 V box for running a graphics card with no motherboard
 comments: false
 image: img/posts/pcie-gpu-test-rig/enclosure.jpg
+project:
+  group: electronics
+  order: 8
+  summary: "a fused, switched, metered 12 V box for running a graphics card on the bench with no motherboard. Public schematic and wiring guide."
 ---
 
 ### Links

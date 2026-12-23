@@ -2,6 +2,10 @@
 title: Snapmaker U1 Tooling
 subtitle: Firmware patching, RFID diagnostics, and an NFC tag writer for the printer behind the bench
 comments: false
+project:
+  group: making
+  order: 3
+  summary: "firmware patching and RFID diagnostics for the printer all of the above comes off, plus an iOS app that writes OpenSpool NFC spool tags."
 ---
 
 ### Links

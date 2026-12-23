@@ -1,0 +1,30 @@
+{
+  "intro": "Infrastructure engineer by trade, bass music by compulsion. I build the software that runs my repair bench and its live stream, fix the boards that land on it, and play records when the tools are down.",
+  "software": "Built for one real bench, and used on it. Open source, all of it.",
+  "repair": {
+    "title": "You let the smoke out, we put it back in",
+    "text": "Board-level repair for laptops, GPUs, DJ gear and retro hardware — find the one part that failed and fix that, instead of swapping the whole board. Drop it off in West Sacramento, or mail it in from anywhere."
+  },
+  "watch": {
+    "title": "The bench is on camera",
+    "text": "A dead device comes in, you find the one failed part under the scope, and it comes back to life. Live on Twitch and YouTube at once. No fixed schedule yet — follow on either and you'll know when I go live."
+  },
+  "music": [
+    {
+      "title": "Music & DJing",
+      "text": "Autonomic, halftime D&B and greyarea, 140 to 170 bpm. Latest mix: EMP Radio Demo Derby, 08-22-26.",
+      "href": "/page/music/"
+    },
+    {
+      "title": "Visuals & VJing",
+      "text": "Audio-reactive shaders, projection mapping and lasers, plus the rigs behind them.",
+      "href": "/page/visuals/"
+    },
+    {
+      "title": "Tech-Noid Systems",
+      "text": "The bass music and visual collective: a soundsystem, live shows and streams.",
+      "href": "/page/tech-noid-systems/"
+    }
+  ],
+  "support": "If something here saved you an afternoon, Patreon is the best way to say thanks. It goes back into the bench. Sending in a board works too."
+}

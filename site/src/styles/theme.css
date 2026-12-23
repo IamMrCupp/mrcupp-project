@@ -110,11 +110,11 @@ hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
   color: var(--accent);
   white-space: nowrap;
 }
-.section-header::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.section-header::after { order: 1; content: ''; flex: 1; height: 1px; background: var(--border); }
 
 .section-more {
   font-family: var(--mono); font-size: 0.72rem; letter-spacing: 1px;
-  color: var(--text-dim); text-transform: uppercase; white-space: nowrap; margin-left: auto;
+  color: var(--text-dim); text-transform: uppercase; white-space: nowrap; order: 2;
 }
 .section-more:hover { color: var(--accent); text-decoration: none; }
 
@@ -183,8 +183,8 @@ a.tag:hover { border-color: var(--accent); color: var(--accent); text-decoration
 
 /* ── 6. Hero ── */
 .hero {
-  position: relative; min-height: 540px; display: flex; align-items: center;
-  padding: 5rem 2rem; overflow: hidden; text-align: center;
+  position: relative; min-height: 440px; display: flex; align-items: center;
+  padding: 3rem 2rem; overflow: hidden; text-align: center;
 }
 .hero::before {
   content: ''; position: absolute; inset: 0; pointer-events: none;
@@ -201,12 +201,12 @@ a.tag:hover { border-color: var(--accent); color: var(--accent); text-decoration
   mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, #000 30%, transparent 75%);
 }
 .hero-content { position: relative; max-width: 720px; margin: 0 auto; width: 100%; }
-.hero-logo { height: 200px; width: auto; margin: 0 auto 2rem; filter: drop-shadow(0 0 24px rgba(47, 240, 194, 0.25)); }
+.hero-logo { height: 160px; width: auto; margin: 0 auto 2rem; filter: drop-shadow(0 0 24px rgba(47, 240, 194, 0.25)); }
 .hero-tag {
   font-family: var(--mono); font-size: 0.8rem; color: var(--accent);
   letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1.25rem;
 }
-.hero-sub { font-family: var(--sans); font-size: 1.05rem; color: var(--text); margin: 0 auto 2.5rem; max-width: 520px; }
+.hero-sub { font-family: var(--sans); font-size: 1.05rem; color: var(--text); margin: 0 auto 2.5rem; max-width: 600px; }
 .hero-btns { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
 
 /* ── 7. Card grid (home explore) ── */
@@ -223,6 +223,32 @@ a.tag:hover { border-color: var(--accent); color: var(--accent); text-decoration
 .nav-card:hover::before { opacity: 1; }
 .nav-card-title { font-family: var(--display); font-size: 1.05rem; color: #fff; margin-bottom: 0.5rem; }
 .nav-card p { font-size: 0.85rem; color: var(--text-dim); margin: 0; }
+
+/* Project cards: the homepage and the Projects page */
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 1.25rem; }
+a.project-card, .content a.project-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem;
+  padding: 1.4rem; background: var(--bg2); border: 1px solid var(--border); color: var(--text); transition: border-color 0.2s;
+}
+.alt-bg .project-card { background: var(--bg); }
+a.project-card:hover, .content a.project-card:hover { border-color: var(--accent); color: var(--text); text-decoration: none; }
+.project-name { font-family: var(--display); font-weight: 700; font-size: 1.05rem; line-height: 1.3; color: #fff; }
+.project-away { color: var(--accent); }
+.project-status {
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase;
+  padding: 1px 8px; border: 1px solid var(--accent2); color: var(--accent);
+}
+.project-summary { display: block; font-size: 0.9rem; line-height: 1.6; }
+.project-summary::first-letter { text-transform: uppercase; }
+
+/* Homepage sections */
+.home-lead { max-width: 640px; margin-bottom: 1.75rem; }
+.home-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.home-panel { display: flex; flex-direction: column; padding: 2rem; background: var(--bg2); border: 1px solid var(--border); border-top: 2px solid var(--accent); }
+.home-panel .section-label { white-space: normal; margin-bottom: 1rem; }
+.home-panel-title { text-wrap: balance; font-family: var(--display); font-weight: 700; font-size: 1.3rem; line-height: 1.3; color: #fff; }
+.home-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.home-panel .home-actions { margin-top: auto; padding-top: 0.75rem; }
 
 /* ── 8. Page headers ── */
 .page-header { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 3rem 0 2.5rem; position: relative; overflow: hidden; }
@@ -333,9 +359,11 @@ a.tag:hover { border-color: var(--accent); color: var(--accent); text-decoration
   .nav-dropdown .nav-link { padding-left: 2.5rem; }
 
   .hero { min-height: 440px; padding: 4rem 1.5rem; }
-  .hero-logo { height: 150px; }
+  .hero-logo { height: 130px; }
   .hero-btns { flex-direction: column; align-items: stretch; }
   .hero-btns .btn { width: 100%; justify-content: center; }
+  .home-pair { grid-template-columns: 1fr; }
+  .home-panel { padding: 1.5rem; }
 
   .section-wrap { padding: 0 1.25rem; }
   .home-section { padding: 2.5rem 0; }

@@ -2,6 +2,10 @@
 title: benchhud-intake
 subtitle: Taking work in — and keeping customer data off the stream
 comments: false
+project:
+  group: electronics
+  order: 3
+  summary: "the front door for work coming in, and the reason customer data lives nowhere near the thing that streams."
 ---
 
 ### Links

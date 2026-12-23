@@ -2,6 +2,11 @@
 title: annoybots
 subtitle: The eggdrop and BMotion era, rebuilt as one Go binary
 comments: false
+project:
+  group: bots
+  order: 1
+  summary: "the eggdrop and BMotion era rebuilt as one Go binary: IRC, Twitch, and Discord at once, with a Markov brain that still babbles."
+  menu: true
 ---
 
 ### Links

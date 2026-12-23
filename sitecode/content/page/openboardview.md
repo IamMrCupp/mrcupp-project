@@ -2,6 +2,10 @@
 title: OpenBoardView
 subtitle: Board-to-schematic cross-probing, finally working on macOS
 comments: false
+project:
+  group: electronics
+  order: 9
+  summary: "not mine, but I keep patching it: macOS cross-probing, KiCad and .bv board import, and parser fixes, all sent upstream."
 ---
 
 ### Links

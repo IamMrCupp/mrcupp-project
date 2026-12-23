@@ -2,6 +2,11 @@
 title: Audiophore
 subtitle: Synesthesia to your whole lighting rig
 comments: false
+project:
+  group: light
+  order: 1
+  summary: "a low-latency bridge from Synesthesia to your whole lighting rig. Drive Hue, WLED, Art-Net, and lasers from one place."
+  menu: true
 ---
 
 {{< figure src="/img/audiophore-logo.png" class="project-logo" alt="Audiophore" >}}

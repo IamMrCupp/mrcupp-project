@@ -2,6 +2,13 @@
 title: Castwright
 subtitle: Live streaming and production, built so the stream stays up
 comments: false
+project:
+  group: streaming
+  order: 1
+  summary: "live streaming and production built around one rule: the stream stays up. Every source is its own process, one encode fans out to every platform, and it imports from OBS. Engine, desktop booth, and plugins. Pre-1.0, and in use."
+  status: "Pre-1.0, in use"
+  featured: 1
+  menu: true
 ---
 
 ### Links

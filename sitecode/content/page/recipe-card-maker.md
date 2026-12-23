@@ -2,6 +2,10 @@
 title: recipe-card-maker
 subtitle: Recipes in, printable binder pages and tin cards out
 comments: false
+project:
+  group: tools
+  order: 3
+  summary: "recipes in, typed or imported from a link, a photo, or a post; printable binder pages and tin cards out."
 ---
 
 ### Links

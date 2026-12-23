@@ -2,6 +2,11 @@
 title: sekrit
 subtitle: Open, self-hostable event ticketing for promoters who don't want a walled garden
 comments: false
+project:
+  group: next
+  order: 1
+  summary: "open, self-hostable event ticketing for independent promoters. No gatekeeping, you own your list, your money never touches the platform. Pre-alpha, and the first thing here built for the scene rather than the bench."
+  status: "Pre-alpha"
 ---
 
 ### Links

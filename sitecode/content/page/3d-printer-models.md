@@ -2,6 +2,10 @@
 title: 3D Printer Models
 subtitle: Printable models — the STL and the source that makes it
 comments: false
+project:
+  group: making
+  order: 1
+  summary: "thirty-eight printable models, kept as source so you can regenerate them, not just download a fixed STL. Most of them hold the bench together."
 ---
 
 ### Links

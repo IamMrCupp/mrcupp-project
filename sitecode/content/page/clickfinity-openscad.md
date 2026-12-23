@@ -2,6 +2,10 @@
 title: Clickfinity (OpenSCAD)
 subtitle: Magnet-free Gridfinity baseplates, fully parametric
 comments: false
+project:
+  group: making
+  order: 2
+  summary: "magnet-free Gridfinity baseplates, fully parametric. It clicks, and it tiles."
 ---
 
 ### Links

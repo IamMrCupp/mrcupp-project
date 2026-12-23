@@ -1,0 +1,15 @@
+---
+import { curly } from '../lib/format.mjs';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+}
+const { name, href, status, summary } = Astro.props.project;
+---
+
+<a href={href} class="project-card">
+  <span class="project-name">{name}{href.startsWith('https:') && <span class="project-away" aria-label="on GitHub"> ↗</span>}</span>
+  {status && <span class="project-status">{status}</span>}
+  <span class="project-summary">{curly(summary)}</span>
+</a>

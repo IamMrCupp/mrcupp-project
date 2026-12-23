@@ -34,6 +34,9 @@ export function convert(source, name = 'content') {
   if (left) throw new Error(`${name}: don't know how to convert ${left[0]}`);
   body = body.replace(/\{\{([<%])\/\*(.*?)\*\/([>%])\}\}/g, '{{$1$2$3}}');
 
+  // Astro builds the list on the Projects page. Hugo's is typed by hand.
+  if (name === 'page/projects.md') body = body.slice(0, body.indexOf('\n### ') + 1);
+
   return `---\n${frontMatter}\n---\n${body}`;
 }
 

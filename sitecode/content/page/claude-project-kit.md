@@ -2,6 +2,10 @@
 title: claude-project-kit
 subtitle: Start every AI-assisted session already grounded
 comments: false
+project:
+  group: tools
+  order: 1
+  summary: "a scaffolding kit that starts every AI-assisted session already grounded. Bootstrap script, lifecycle commands, a lint that catches convention drift."
 ---
 
 ### Links

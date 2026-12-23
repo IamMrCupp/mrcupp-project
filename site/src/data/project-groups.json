@@ -1,0 +1,40 @@
+[
+  {
+    "id": "music",
+    "title": "Music & audio"
+  },
+  {
+    "id": "light",
+    "title": "Light & visuals"
+  },
+  {
+    "id": "electronics",
+    "title": "Electronics & repair",
+    "intro": "The repair work itself runs as [YOLO Electronics Repair](https://yolorepair.com/). These are the tools behind it — the bench apps are open source under AGPL-3.0."
+  },
+  {
+    "id": "streaming",
+    "title": "Streaming",
+    "intro": "The bench streams live, and it runs on software built for it."
+  },
+  {
+    "id": "making",
+    "title": "3D printing & making"
+  },
+  {
+    "id": "tools",
+    "title": "Tools & apps"
+  },
+  {
+    "id": "bots",
+    "title": "Chat & bots"
+  },
+  {
+    "id": "more",
+    "title": "And one more"
+  },
+  {
+    "id": "next",
+    "title": "Coming up"
+  }
+]
