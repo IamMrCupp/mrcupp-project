@@ -135,9 +135,13 @@ menu:
       url: page/benchhud
       weight: 5
     - parent: projects
+      name: Castwright
+      url: page/castwright
+      weight: 6
+    - parent: projects
       name: annoybots
       url: page/annoybots
-      weight: 6
+      weight: 7
     - name: Tags
       url: tags
       weight: 7

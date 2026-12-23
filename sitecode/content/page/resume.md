@@ -122,6 +122,13 @@ engineering and led directly back into infrastructure work.
 * Implemented monitoring with PagerDuty and Nagios.
 
 ## Selected projects
+- **[Castwright](/page/castwright/)** (Rust / Python / Go) — crash-isolated live streaming
+  and production: a headless Rust engine on GStreamer and a wgpu compositor, with every
+  source and plugin supervised as its own process, encode-once multistream fan-out with
+  per-destination buffering, a scoped WebSocket API with obs-websocket compatibility, and OBS
+  scene import. A Qt (PySide6) control app and Go plugins for chat
+  ([Chatwright](/page/chatwright/)) and go-live announcements. Benchmarked head to head
+  against OBS on the same hardware; runs a live Twitch and YouTube stream. AGPL-3.0.
 - **[Audiophore](/page/audiophore/)** (Rust) — engine bridging VJ audio analysis
   (Synesthesia OSC) to real-time lighting across Hue, WLED, DMX / Art-Net, sACN / E1.31,
   and ILDA lasers. Sub-30 ms latency, Lua-scripted show files, Tauri + Svelte native app.

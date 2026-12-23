@@ -35,10 +35,29 @@ the tools behind it — the bench apps are open source under AGPL-3.0.
   tap, and a setup command that wires them to each other.
 - [burnwright](/page/burnwright/) — an open-source GUI for XGecu chip programmers, on macOS
   and Linux as well as Windows.
+- [bench-stream](https://github.com/IamMrCupp/bench-stream) — the small stuff that keeps the
+  bench's stream running: go-live helpers, a scene switcher that follows the scope arm, mic
+  recovery, a Mevo relay, and udev rules that put the cameras back after a replug.
 - [PCIe GPU Test Rig](/page/pcie-gpu-test-rig/) — a fused, switched, metered 12 V box for running a
   graphics card on the bench with no motherboard. Public schematic and wiring guide.
 - [OpenBoardView](/page/openboardview/) — not mine, but I keep patching it: macOS
   cross-probing, KiCad and `.bv` board import, and parser fixes, all sent upstream.
+
+### Streaming
+The bench streams live, and it runs on software built for it.
+
+- [Castwright](/page/castwright/) — live streaming and production built around one rule: the
+  stream stays up. Every source is its own process, one encode fans out to every platform,
+  and it imports from OBS. Engine, desktop booth, and plugins. Pre-1.0, and in use.
+- [Chatwright](/page/chatwright/) — Twitch and YouTube chat in one feed, with a dock to
+  answer both from. One small executable; runs with OBS or as a Castwright plugin.
+- [Announcewright](https://github.com/castwright/announcewright) — one "I'm live" message to
+  Discord, Bluesky, Threads, Facebook, Instagram, Twitch and YouTube, with a retry for
+  whatever didn't land.
+- [Spritewright](https://github.com/castwright/spritewright) — chat avatars that walk around
+  on stream, on Linux too. New.
+- [Questwright](https://github.com/castwright/questwright) — an idle RPG viewers play while
+  they watch, grown out of annoybots. Early — not stream-ready yet.
 
 ### 3D printing & making
 - [3D Printer Models](/page/3d-printer-models/) — thirty-eight printable models, kept as source
@@ -62,8 +81,6 @@ the tools behind it — the bench apps are open source under AGPL-3.0.
 ### Chat & bots
 - [annoybots](/page/annoybots/) — the eggdrop and BMotion era rebuilt as one Go binary:
   IRC, Twitch, and Discord at once, with a Markov brain that still babbles.
-- [multichat](/page/multichat/) — a fork, not mine: megarohas's merged Twitch and YouTube
-  chat overlay, plus a reply dock I added so both chats get answered from one box.
 - [pwnagotchi plugins](/page/pwnagotchi-plugins/) — two small plugins for the little
   Wi-Fi-handshake Tamagotchi: an age readout the current image lost, and a pcap cleaner.
 
