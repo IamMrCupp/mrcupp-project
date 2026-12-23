@@ -1,5 +1,5 @@
 // Compares the Astro build with the Hugo build: every file, and each page's title,
-// text, heading anchors, links and images. Usage: node scripts/parity.mjs <hugo-dir> [astro-dir]
+// date, text, heading anchors, links and images. Usage: node scripts/parity.mjs <hugo-dir> [astro-dir]
 import { readdir, readFile } from 'node:fs/promises';
 import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,11 +8,13 @@ import { parse } from 'node-html-parser';
 // What Astro doesn't build yet, and the issue that adds it. An entry that's no longer
 // missing fails the check, so this list can only shrink.
 const NOT_YET = [
-  [/^css\/theme\.css$/, '#136 theme'],
   [/(^|\/)index\.xml$/, '#138 feeds'],
   [/^sitemap\.xml$/, '#138 sitemap'],
   [/^categories\/index\.html$/, '#138 redirects'],
 ];
+
+// Built, but under a new name.
+const RENAMED = [/^css\/theme\.css$/];
 
 // Embeds are placeholders until #137, so both sides are compared without them.
 const HUGO_EMBEDS = '.embed, .btn, figure, iframe, script, style';
@@ -29,6 +31,8 @@ export function read(html, { article, title, embeds }) {
   for (const node of body.querySelectorAll(`${embeds}, .tag-list`)) node.remove();
   return {
     title: root.querySelector(title)?.text.trim(),
+    // The date and reading time above a post.
+    meta: root.querySelector('.post-meta-top')?.text.replace(/\s+/g, '') ?? '',
     // Astro curls the quote in 18", Hugo doesn't. Not a difference worth keeping.
     text: body.text.replace(/\s+/g, '').replace(/[“”]/g, '"'),
     anchors: body.querySelectorAll('h1,h2,h3,h4,h5,h6').map((h) => h.id),
@@ -40,7 +44,7 @@ export function read(html, { article, title, embeds }) {
 }
 
 const HUGO = { article: 'article', title: '.page-title', embeds: HUGO_EMBEDS };
-const ASTRO = { article: 'article', title: 'h1', embeds: ASTRO_EMBEDS };
+const ASTRO = { article: 'article', title: '.page-title', embeds: ASTRO_EMBEDS };
 
 function firstDifference(a, b) {
   if (typeof a !== 'string') [a, b] = [JSON.stringify(a), JSON.stringify(b)];
@@ -69,7 +73,7 @@ async function main() {
   const problems = [];
 
   const missing = [...hugo].filter((f) => !astro.has(f));
-  for (const f of missing) if (!NOT_YET.some(([p]) => p.test(f))) problems.push(`${f}: missing from Astro`);
+  for (const f of missing) if (![...RENAMED, ...NOT_YET.map(([p]) => p)].some((p) => p.test(f))) problems.push(`${f}: missing from Astro`);
   for (const [pattern, why] of NOT_YET) {
     if (!missing.some((f) => pattern.test(f))) problems.push(`${why}: nothing is missing now, so drop ${pattern} from NOT_YET`);
   }

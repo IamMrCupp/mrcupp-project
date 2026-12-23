@@ -1,21 +1,38 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
-import { tagSlug } from '../lib/content';
+import { render } from 'astro:content';
+import type { Entry } from '../lib/content';
+import { formatDate, readingTime, tagSlug } from '../lib/format.mjs';
 import Base from './Base.astro';
 
 interface Props {
-  entry: CollectionEntry<'page'> | CollectionEntry<'post'>;
+  entry: Entry;
 }
 const { entry } = Astro.props;
+const { title, subtitle, date, tags } = entry.data;
 const { Content } = await render(entry);
 ---
 
-<Base title={entry.data.title}>
-  {entry.data.subtitle && <p>{entry.data.subtitle}</p>}
-  <article><Content /></article>
-  {entry.data.tags.length > 0 && (
-    <ul>
-      {entry.data.tags.map((tag) => <li><a href={`/tags/${tagSlug(tag)}/`}>{tag}</a></li>)}
-    </ul>
-  )}
+<Base title={title} description={subtitle}>
+  <header class="page-header">
+    <div class="section-wrap">
+      {entry.collection === 'post' && (
+        <div class="post-meta-top">
+          <span>{formatDate(date!, 'long')}</span>
+          <span>{readingTime(entry.rendered?.html ?? '')} min read</span>
+        </div>
+      )}
+      <h1 class="page-title">{title}</h1>
+      {subtitle && <p class="page-sub">{subtitle}</p>}
+    </div>
+  </header>
+  <div class="content-wrap">
+    <div class="section-wrap">
+      <article class="content">
+        <Content />
+        {tags.length > 0 && (
+          <div class="tag-list">{tags.map((tag) => <a href={`/tags/${tagSlug(tag)}/`} class="tag">{tag}</a>)}</div>
+        )}
+      </article>
+    </div>
+  </div>
 </Base>

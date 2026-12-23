@@ -1,12 +1,6 @@
 ---
-import Base from '../../layouts/Base.astro';
+import List from '../../layouts/List.astro';
 import { getPages } from '../../lib/content';
-
-const entries = await getPages();
 ---
 
-<Base title="Pages">
-  <ul>
-    {entries.map(({ id, data }) => <li><a href={`/page/${id}/`}>{data.title}</a></li>)}
-  </ul>
-</Base>
+<List title="Pages" entries={await getPages()} />

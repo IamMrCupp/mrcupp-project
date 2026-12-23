@@ -20,11 +20,20 @@ npm run dev
 npm test
 npm run build
 npm run check:links
+npm run check:browser   # needs Chrome
 hugo --source ../sitecode --destination /tmp/hugo-out
 npm run check:parity -- /tmp/hugo-out
 ```
 
-The parity check compares every file, then each page's title, text, heading anchors, links and images. What Astro doesn't build yet is listed at the top of `scripts/parity.mjs`, with the issue that adds it. The check fails when something on that list isn't missing any more, so the list only gets shorter.
+The parity check compares every file, then each page's title, date, text, heading anchors, links and images. What Astro doesn't build yet is listed at the top of `scripts/parity.mjs`, with the issue that adds it. The check fails when something on that list isn't missing any more, so the list only gets shorter.
+
+The browser check opens every page at phone and desktop width and looks for accessibility problems, sideways scrolling and requests to other sites. It also works the menus by mouse, touch and keyboard.
+
+## Where things are
+
+- `src/data/site.ts` — the menu, social links and site title
+- `src/styles/theme.css` — colors, type and layout
+- `src/layouts/`, `src/components/` — page templates
 
 ## Embeds
 
