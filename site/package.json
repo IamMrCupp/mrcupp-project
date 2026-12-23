@@ -8,7 +8,7 @@
   "scripts": {
     "content": "node scripts/convert.mjs",
     "predev": "npm run content",
-    "dev": "astro dev",
+    "dev": "astro dev --force",
     "prebuild": "npm run content",
     "build": "astro build --force",
     "preview": "astro preview",
