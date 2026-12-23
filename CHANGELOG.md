@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.16.0](https://github.com/IamMrCupp/mrcupp-project/compare/v1.15.0...v1.16.0) (2026-12-23)
+
+
+### Features
+
+* **site:** switch from Hugo to Astro ([dd59520](https://github.com/IamMrCupp/mrcupp-project/commit/dd595205f1e512cf4831ca976018d71632c20399))
+* **site:** switch from Hugo to Astro ([05e0e02](https://github.com/IamMrCupp/mrcupp-project/commit/05e0e02ff342c21e6de598d5ed1817c426264514))
+
+
+### CI
+
+* **site:** wait for the container to be ready before checking it ([2d09f79](https://github.com/IamMrCupp/mrcupp-project/commit/2d09f797b4fe3d893bdfddbffe1466da301f9941))
+
 ## [1.15.0](https://github.com/IamMrCupp/mrcupp-project/compare/v1.14.6...v1.15.0) (2026-12-23)
 
 
