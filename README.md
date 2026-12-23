@@ -17,10 +17,10 @@ npm run dev
 
 ### Production
 
-- PRs are REQUIRED for all changes
-- Merging the release PR tags a version, and GitHub Actions builds the image and pushes it to ghcr.io
-- Flux sees the new image and rolls it out to k8s
+- PRs are REQUIRED for all changes, and both checks have to pass
+- **Merging a PR publishes it.** GitHub Actions builds the image and pushes it to ghcr.io, then Flux rolls it out to k8s — about ten minutes, start to finish
+- The release PR is only for version numbers and the changelog. Merge it whenever
 
-### Going back to an older version
+### Undoing a change
 
-Revert the PR and release. The revert has to be a `fix:` or `feat:` commit, or no release gets cut.
+Revert the PR and merge that. No release needed.
