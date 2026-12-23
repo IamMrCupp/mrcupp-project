@@ -1,0 +1,27 @@
+---
+import { menu, site, social } from '../data/site';
+
+const links = menu.flatMap((item) => ('children' in item ? item.children : [item]));
+---
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-brand-col">
+      <img src={site.logo} alt="" class="footer-logo" width="70" height="70" loading="lazy" />
+      <div class="footer-tagline">{site.subtitle}</div>
+      <div class="footer-social">
+        {social.map(({ name, href }) => <a href={href} class="social-chip" target="_blank" rel="noopener">{name}</a>)}
+      </div>
+    </div>
+    <nav class="footer-nav-col" aria-labelledby="footer-heading">
+      <h2 class="footer-heading" id="footer-heading">Navigate</h2>
+      <ul class="footer-links">
+        {links.map(({ name, href }) => <li><a href={href}>{name}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; {new Date().getFullYear()} <span class="accent">{site.title}</span>. {site.license}</span>
+    <span>Built with Astro · Hosted on k8s</span>
+  </div>
+</footer>

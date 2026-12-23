@@ -1,15 +1,9 @@
 ---
-import Base from '../../layouts/Base.astro';
+import List from '../../layouts/List.astro';
 import { getTags } from '../../lib/content';
 
 export const getStaticPaths = async () =>
-  [...(await getTags())].map(([slug, tag]) => ({ params: { tag: slug }, props: tag }));
-
-const { name, entries } = Astro.props;
+  (await getTags()).map(({ slug, title, entries }) => ({ params: { tag: slug }, props: { title, entries } }));
 ---
 
-<Base title={name}>
-  <ul>
-    {entries.map(({ title, href }) => <li><a href={href}>{title}</a></li>)}
-  </ul>
-</Base>
+<List {...Astro.props} />

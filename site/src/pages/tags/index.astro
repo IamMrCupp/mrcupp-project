@@ -2,11 +2,20 @@
 import Base from '../../layouts/Base.astro';
 import { getTags } from '../../lib/content';
 
-const tags = [...(await getTags())];
+const tags = await getTags();
 ---
 
 <Base title="Tags">
-  <ul>
-    {tags.map(([slug, { name }]) => <li><a href={`/tags/${slug}/`}>{name}</a></li>)}
-  </ul>
+  <header class="page-header">
+    <div class="section-wrap"><h1 class="page-title">Tags</h1></div>
+  </header>
+  <div class="list-wrap">
+    <div class="section-wrap">
+      <div class="terms-list">
+        {tags.map(({ slug, title, entries }) => (
+          <a href={`/tags/${slug}/`}>{title} <span class="accent">{entries.length}</span></a>
+        ))}
+      </div>
+    </div>
+  </div>
 </Base>

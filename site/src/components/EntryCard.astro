@@ -1,0 +1,17 @@
+---
+import { entryHref, entrySummary, type Entry } from '../lib/content';
+import { formatDate } from '../lib/format.mjs';
+
+interface Props {
+  entry: Entry;
+}
+const { entry } = Astro.props;
+const { title, date, tags } = entry.data;
+---
+
+<a href={entryHref(entry)} class="post-card">
+  {date && <div class="post-date">{formatDate(date)}</div>}
+  <div class="post-title">{title}</div>
+  <p class="post-excerpt">{entrySummary(entry)}</p>
+  {tags.length > 0 && <div class="tag-list">{tags.map((tag) => <span class="tag">{tag}</span>)}</div>}
+</a>

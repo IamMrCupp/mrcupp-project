@@ -1,0 +1,66 @@
+---
+import { menu, site } from '../data/site';
+
+const here = Astro.url.pathname;
+---
+
+<nav class="site-nav" aria-label="Main">
+  <div class="nav-container">
+    <a href="/" class="nav-brand" aria-label={`${site.title} home`}>
+      <img src={site.logo} alt="" class="nav-logo" width="40" height="40" />
+    </a>
+
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="nav-links">
+      {menu.map((item) => 'children' in item ? (
+        <li class="nav-item has-dropdown">
+          <button class="nav-link nav-parent" aria-expanded="false">{item.name}</button>
+          <ul class="nav-dropdown">
+            {item.children.map(({ name, href }) => (
+              <li><a href={href} class="nav-link" aria-current={href === here ? 'page' : undefined}>{name}</a></li>
+            ))}
+          </ul>
+        </li>
+      ) : (
+        <li class="nav-item">
+          <a href={item.href} class="nav-link" aria-current={item.href === here ? 'page' : undefined}>{item.name}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('.site-nav')!;
+  const toggle = nav.querySelector<HTMLButtonElement>('.nav-toggle')!;
+  const parents = [...nav.querySelectorAll<HTMLButtonElement>('.nav-parent')];
+  const isOpen = (button: HTMLButtonElement) => button.getAttribute('aria-expanded') === 'true';
+  const set = (button: HTMLButtonElement, open: boolean) => button.setAttribute('aria-expanded', String(open));
+  const closeMenus = (except?: HTMLButtonElement) => parents.forEach((p) => p !== except && set(p, false));
+
+  toggle.addEventListener('click', () => set(toggle, !isOpen(toggle)));
+  for (const parent of parents) {
+    parent.addEventListener('click', () => {
+      closeMenus(parent);
+      set(parent, !isOpen(parent));
+    });
+  }
+
+  // Escape closes the innermost thing that's open and puts focus back on its button.
+  nav.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const open = parents.find(isOpen) ?? (isOpen(toggle) ? toggle : undefined);
+    if (!open) return;
+    set(open, false);
+    open.focus();
+  });
+  nav.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !nav.contains(event.relatedTarget as Node)) closeMenus();
+  });
+  document.addEventListener('click', (event) => {
+    if (!nav.contains(event.target as Node)) closeMenus();
+  });
+</script>

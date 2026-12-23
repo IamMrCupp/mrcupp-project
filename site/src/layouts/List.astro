@@ -1,0 +1,22 @@
+---
+import EntryCard from '../components/EntryCard.astro';
+import type { Entry } from '../lib/content';
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  entries: Entry[];
+}
+const { title, entries } = Astro.props;
+---
+
+<Base title={title}>
+  <header class="page-header">
+    <div class="section-wrap"><h1 class="page-title">{title}</h1></div>
+  </header>
+  <div class="list-wrap">
+    <div class="section-wrap">
+      <div class="post-list">{entries.map((entry) => <EntryCard entry={entry} />)}</div>
+    </div>
+  </div>
+</Base>

@@ -1,5 +1,58 @@
 ---
+// The current homepage, carried over as is. The new one is issue #139.
+import EntryCard from '../components/EntryCard.astro';
+import { site } from '../data/site';
 import Base from '../layouts/Base.astro';
+import { getPosts } from '../lib/content';
+
+const latest = (await getPosts()).slice(0, 3);
+const explore = [
+  ['/page/music/', 'Music & DJing', 'Sets, mixes, and the sounds I play out.'],
+  ['/page/visuals/', 'Visuals & VJing', 'Live visuals and the rigs behind them.'],
+  ['/page/electronics/', 'Electronics & Repair', 'Board-level repair, now open as YOLO Electronics Repair — plus the bench behind it.'],
+  ['/page/projects/', 'Projects', 'Tech-Noid Systems, the repair bench, printed fixtures, & more.'],
+];
 ---
 
-<Base title="IamMrCupp" />
+<Base>
+  <section class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-content">
+      <h1><img src={site.logo} alt={site.title} class="hero-logo" width="200" height="200" /></h1>
+      <div class="hero-tag">// {site.subtitle}</div>
+      <p class="hero-sub">
+        Music · Visuals · Electronics · Infrastructure. DJ, VJ, board-repair bench, and
+        the infrastructure engineer behind all of it — where the career and the hobbies
+        keep overlapping.
+      </p>
+      <div class="hero-btns">
+        <a href="/page/about/" class="btn btn-solid">About Me</a>
+        <a href="/post/" class="btn">Read the Blog</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="section-wrap">
+      <div class="section-header"><h2 class="section-label">// Explore</h2></div>
+      <div class="card-grid">
+        {explore.map(([href, title, text]) => (
+          <a href={href} class="nav-card">
+            <div class="nav-card-title"><span class="accent">&gt;</span> {title}</div>
+            <p>{text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section alt-bg">
+    <div class="section-wrap">
+      <div class="section-header">
+        <h2 class="section-label">// Latest</h2>
+        <a href="/post/" class="section-more">View All →</a>
+      </div>
+      <div class="post-grid">{latest.map((entry) => <EntryCard entry={entry} />)}</div>
+    </div>
+  </section>
+</Base>
