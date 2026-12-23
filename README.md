@@ -5,6 +5,8 @@
 This is my personal and professional website. My career and hobbies almost always overlap in many areas.
 
 The site is currently utilizing Hugo for page generation  All the pages are defined via Markdown.
+
+An Astro version is being built in [`site/`](site/README.md). It isn't live yet.
 There are many custom shortcode generators in various places on the site. There are likely some other custom hacks that I have done to the system to get what I need done in the framework.
 
 

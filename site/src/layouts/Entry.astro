@@ -1,0 +1,21 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { tagSlug } from '../lib/content';
+import Base from './Base.astro';
+
+interface Props {
+  entry: CollectionEntry<'page'> | CollectionEntry<'post'>;
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Base title={entry.data.title}>
+  {entry.data.subtitle && <p>{entry.data.subtitle}</p>}
+  <article><Content /></article>
+  {entry.data.tags.length > 0 && (
+    <ul>
+      {entry.data.tags.map((tag) => <li><a href={`/tags/${tagSlug(tag)}/`}>{tag}</a></li>)}
+    </ul>
+  )}
+</Base>

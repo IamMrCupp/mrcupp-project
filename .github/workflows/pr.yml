@@ -24,3 +24,47 @@ jobs:
           target: prod
           platforms: linux/amd64
           push: false
+
+  # The Astro site in site/, checked against what Hugo builds from the same content.
+  astro:
+    runs-on: ubuntu-latest
+    env:
+      ASTRO_TELEMETRY_DISABLED: 1
+      # The version the live image builds with.
+      HUGO_VERSION: 0.154.5
+      HUGO_SHA256: 372d2f0538b24d2bb9285f0583c1e3b02d023ec2c2b8eb90e5c3bbfb3139fb13
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build with Astro
+        run: npm run build
+
+      - name: Check internal links
+        run: npm run check:links
+
+      - name: Build with Hugo
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/hugo.tar.gz" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          echo "${HUGO_SHA256}  $RUNNER_TEMP/hugo.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/hugo.tar.gz" -C "$RUNNER_TEMP" hugo
+          "$RUNNER_TEMP/hugo" --source ../sitecode --destination "$RUNNER_TEMP/hugo-out"
+
+      - name: Compare Astro with Hugo
+        run: npm run check:parity -- "$RUNNER_TEMP/hugo-out"

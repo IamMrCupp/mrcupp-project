@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getTags } from '../../lib/content';
+
+const tags = [...(await getTags())];
+---
+
+<Base title="Tags">
+  <ul>
+    {tags.map(([slug, { name }]) => <li><a href={`/tags/${slug}/`}>{name}</a></li>)}
+  </ul>
+</Base>
