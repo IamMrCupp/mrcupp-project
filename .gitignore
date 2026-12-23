@@ -135,22 +135,6 @@ Thumbs.db
 .coverage
 *.retry
 
-### Hugo ###
-# Generated files by hugo
-public/
-!site/public/
-resources/_gen/
-assets/jsconfig.json
-hugo_stats.json
-
-# Executable may be added to repository
-hugo.exe
-hugo.darwin
-hugo.linux
-
-# Temporary lock file while building
-.hugo_build.lock
-
 # claude-project-kit — managed block START
 # Local-only Claude Code state — installed globally via install-commands.sh
 # or scoped per-project, but never committed to the source-code repo.
