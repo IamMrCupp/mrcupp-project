@@ -74,6 +74,9 @@ for (const path of files) {
   expect(path, 'cache', response.headers.get('cache-control'), 'public, max-age=31536000, immutable');
 }
 
+// Cloudflare Access doesn't recognise these as the editor, so the server has to refuse them.
+for (const path of ['/admin%2f', '/admin%2Findex.html']) await expectMissing(path);
+
 // The editor. On the live site Cloudflare Access must send strangers to its login page; a
 // server without Access in front, like the image in CI, must serve the editor itself.
 const { response: admin, body: editor } = await get('/admin/');
