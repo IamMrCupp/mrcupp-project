@@ -26,3 +26,20 @@ export function truncate(text, length) {
   if (text.length <= length) return text;
   return `${text.slice(0, text.lastIndexOf(' ', length)).trimEnd()} …`;
 }
+
+const MARKUP = /^(>|<\/?[A-Za-z]+>?|[A-Za-z]+=["'].*)$/;
+
+/**
+ * The start of an entry, up to the end of the paragraph that passes 70 words.
+ * Counts the way Hugo did, headings and some markup included, so feed items don't change.
+ */
+export function openingHtml(html, words = 70) {
+  let count = 0;
+  let start = 0;
+  for (const { index } of html.matchAll(/<\/p>/g)) {
+    count += html.slice(start, index - 1).split(/\s+/).filter((word) => word && !MARKUP.test(word)).length;
+    start = index + '</p>'.length;
+    if (count >= words) return html.slice(0, start);
+  }
+  return html;
+}

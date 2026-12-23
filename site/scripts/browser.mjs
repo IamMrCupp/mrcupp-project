@@ -7,9 +7,13 @@ import { chromium } from 'playwright-core';
 import { preview } from 'astro';
 
 const axe = await readFile(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
-const pages = (await readdir('dist', { recursive: true }))
-  .filter((file) => file.endsWith('.html'))
-  .map((file) => `/${file.replace(/index\.html$/, '')}`);
+const pages = [];
+for (const file of await readdir('dist', { recursive: true })) {
+  if (!file.endsWith('.html')) continue;
+  // Redirects send the browser elsewhere before there's anything to check.
+  if ((await readFile(`dist/${file}`, 'utf8')).includes('http-equiv="refresh"')) continue;
+  pages.push(`/${file.replace(/index\.html$/, '')}`);
+}
 assert(pages.length > 100, `only ${pages.length} pages in dist/`);
 
 const server = await preview({ root: '.', logLevel: 'error', server: { port: 4329 } });

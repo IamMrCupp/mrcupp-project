@@ -1,31 +1,29 @@
-// Compares the Astro build with the Hugo build: every file, and each page's title,
-// date, text, heading anchors, links, images and embeds. Usage: node scripts/parity.mjs <hugo-dir> [astro-dir]
+// Compares the Astro build with the Hugo build: every file, every feed, the sitemap, each
+// page's share tags, and each article's date, text, anchors, links, images and embeds. Usage: node scripts/parity.mjs <hugo-dir> [astro-dir]
 import { readdir, readFile } from 'node:fs/promises';
 import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { XMLParser } from 'fast-xml-parser';
 import { parse } from 'node-html-parser';
 
-// What Astro doesn't build yet, and the issue that adds it. An entry that's no longer
-// missing fails the check, so this list can only shrink.
-const NOT_YET = [
-  [/(^|\/)index\.xml$/, '#138 feeds'],
-  [/^sitemap\.xml$/, '#138 sitemap'],
-  [/^categories\/index\.html$/, '#138 redirects'],
+// Hugo files that aren't at the same address on purpose.
+const REPLACED = [
+  'css/theme.css', // bundled under /_astro/
+  'categories/index.xml', // always empty; /categories/ redirects to /tags/
 ];
-
-// Built, but under a new name.
-const RENAMED = [/^css\/theme\.css$/];
 
 const SITE = 'https://mrcupp.com';
 const local = (url) => (url.startsWith(SITE) ? url.slice(SITE.length) || '/' : url);
+
+// By default this parser leaves the markup inside <pre> as text.
+const parseHtml = (html) => parse(html, { blockTextElements: { script: true, style: true } });
 
 // What makes an embed work. Other attributes can improve without counting as a difference.
 const EMBEDS = 'iframe, .instagram-media, a[target], .btn, figure';
 const EMBED_ATTRIBUTES = ['class', 'href', 'src', 'height', 'target', 'rel', 'data-instgrm-permalink'];
 
 export function read(html) {
-  // By default this parser leaves the markup inside <pre> as text.
-  const root = parse(html, { blockTextElements: { script: true, style: true } });
+  const root = parseHtml(html);
   const body = root.querySelector('article');
   if (!body) throw new Error('no <article>');
   for (const node of body.querySelectorAll('script, style, .tag-list, .instagram-media > *')) node.remove();
@@ -42,6 +40,52 @@ export function read(html) {
       [node.rawTagName, ...EMBED_ATTRIBUTES.map((name) => node.getAttribute(name)).filter(Boolean)]),
   };
 }
+
+/** Title, description, canonical address, feed link and share tags. */
+export function readHead(html) {
+  const head = parse(html).querySelector('head');
+  const tags = head.querySelectorAll('meta[property], meta[name]')
+    .map((node) => [node.getAttribute('property') ?? node.getAttribute('name'), node.getAttribute('content').replace(/\s+/g, ' ')])
+    // Hugo's modified time is the time of the build, so Astro leaves it out.
+    .filter(([name]) => /^(og|twitter|article):/.test(name) && name !== 'article:modified_time')
+    .map(([name, value]) => [name, name.endsWith('_time') ? new Date(value).toISOString() : value]);
+  return {
+    title: head.querySelector('title').text,
+    description: head.querySelector('meta[name=description]')?.getAttribute('content').replace(/\s+/g, ' '),
+    canonical: head.querySelector('link[rel=canonical]')?.getAttribute('href'),
+    tags: tags.map((tag) => tag.join(' = ')).sort(),
+    feed: head.querySelector('link[rel=alternate]')?.getAttribute('href'),
+  };
+}
+
+const xml = new XMLParser({ isArray: (name) => name === 'item', parseTagValue: false, htmlEntities: true });
+const words = (html) => parseHtml(html ?? '').text.replace(/\s+/g, '').replace(/[“”]/g, '"');
+
+export function readFeed(source) {
+  const { title, link, description, item = [] } = xml.parse(source).rss.channel;
+  const items = item.map((entry) => {
+    return {
+      // Feed readers tell items apart by this. A changed one shows up as a new post.
+      id: String(entry.guid?.['#text'] ?? entry.guid),
+      link: entry.link,
+      title: entry.title,
+      // Hugo dates undated pages to the year 1.
+      time: !entry.pubDate || entry.pubDate.includes(' 0001 ') ? null : new Date(entry.pubDate).valueOf(),
+      text: words(entry.description),
+    };
+  });
+  return {
+    channel: [title, link, description],
+    // Items with the same date can come in either order, so check the order by date alone.
+    order: items.map(({ time }) => time),
+    items: items.sort((a, b) => (a.id < b.id ? -1 : 1)).map((entry) => Object.values(entry)),
+  };
+}
+
+export const readSitemap = (source) => ({
+  addresses: [...source.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url)
+    .filter((url) => url !== `${SITE}/categories/`).sort(),
+});
 
 function firstDifference(a, b) {
   if (typeof a !== 'string') [a, b] = [JSON.stringify(a), JSON.stringify(b)];
@@ -69,27 +113,45 @@ async function main() {
   const astro = new Set(await files(astroDir));
   const problems = [];
 
-  const missing = [...hugo].filter((f) => !astro.has(f));
-  for (const f of missing) if (![...RENAMED, ...NOT_YET.map(([p]) => p)].some((p) => p.test(f))) problems.push(`${f}: missing from Astro`);
-  for (const [pattern, why] of NOT_YET) {
-    if (!missing.some((f) => pattern.test(f))) problems.push(`${why}: nothing is missing now, so drop ${pattern} from NOT_YET`);
-  }
+  for (const f of hugo) if (!astro.has(f) && !REPLACED.includes(f)) problems.push(`${f}: missing from Astro`);
   for (const f of astro) if (f.endsWith('.html') && !hugo.has(f)) problems.push(`${f}: Hugo has no such page`);
 
-  const pages = [...hugo].filter((f) => /^(page|post)\/[^/]+\/index\.html$/.test(f) && astro.has(f));
-  if (!pages.length) problems.push(`no pages to compare in ${hugoDir}`);
-  let embeds = 0;
-  for (const f of pages) {
-    const before = read(await readFile(join(hugoDir, f), 'utf8'));
-    const after = read(await readFile(join(astroDir, f), 'utf8'));
-    embeds += before.embeds.length;
+  const counts = { article: 0, embed: 0, head: 0, feed: 0, 'feed item': 0, sitemap: 0 };
+  const both = async (f, reader) => {
+    const [before, after] = await Promise.all([hugoDir, astroDir].map(async (dir) => reader(await readFile(join(dir, f), 'utf8'))));
+    // Hugo only links a feed from pages that have their own. Astro links the main one from the rest.
+    if ('feed' in before && !before.feed) delete before.feed;
+    // For a post with no subtitle, Hugo gives search engines the site's tagline and
+    // everyone else the post's opening. Astro gives both the opening.
+    if ('description' in before) {
+      before.description = before.tags.find((tag) => tag.startsWith('og:description = ')).slice('og:description = '.length);
+    }
     for (const problem of compare(before, after)) problems.push(`${f}: ${problem}`);
+    return before;
+  };
+  for (const f of hugo) {
+    if (!astro.has(f)) continue;
+    if (/^(page|post)\/[^/]+\/index\.html$/.test(f)) {
+      counts.article++;
+      counts.embed += (await both(f, read)).embeds.length;
+    }
+    if (f.endsWith('index.html') && !f.startsWith('categories/')) {
+      counts.head++;
+      await both(f, readHead);
+    }
+    if (f.endsWith('index.xml')) {
+      counts.feed++;
+      counts['feed item'] += (await both(f, readFeed)).items.length;
+    }
+    if (f === 'sitemap.xml') {
+      counts.sitemap++;
+      await both(f, readSitemap);
+    }
   }
-
-  if (!embeds) problems.push('no embeds found, so they were not compared');
+  for (const [what, count] of Object.entries(counts)) if (!count) problems.push(`nothing to compare: ${what}`);
 
   for (const problem of problems) console.error(`✗ ${problem}`);
-  console.log(`${hugo.size} Hugo files, ${missing.length} not built yet, ${pages.length} pages and ${embeds} embeds compared, ${problems.length} problems`);
+  console.log(`Compared ${hugo.size} files: ${Object.entries(counts).map(([what, n]) => `${n} ${what}${n === 1 ? '' : 's'}`).join(', ')}. ${problems.length} problems`);
   process.exitCode = problems.length ? 1 : 0;
 }
 

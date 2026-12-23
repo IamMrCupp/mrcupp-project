@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/rss": "4.0.20",
     "@fontsource/exo-2": "5.3.1",
     "@fontsource/orbitron": "5.3.1",
     "@fontsource/share-tech-mono": "5.3.1",
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "axe-core": "4.14.1",
+    "fast-xml-parser": "5.12.1",
     "linkinator": "8.1.0",
     "node-html-parser": "9.0.22",
     "playwright-core": "1.66.1"
