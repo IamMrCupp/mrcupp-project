@@ -62,6 +62,8 @@ const { response: home, body } = await get('/');
 expect('/', 'compressed', home.headers.get('content-encoding') !== null, true);
 expect('/', 'nosniff', home.headers.get('x-content-type-options'), 'nosniff');
 expect('/', 'cache', home.headers.get('cache-control'), 'no-cache');
+const policy = (response) => response.headers.get('content-security-policy') ?? '';
+expect('/', 'blocks outside scripts', /script-src 'self';/.test(policy(home)), true);
 const files = [...new Set([...body.matchAll(/(?:href|src)="(\/_astro\/[^"]+)"/g)].map(([, path]) => path))];
 expect('/', 'links a stylesheet', files.some((path) => path.endsWith('.css')), true);
 for (const path of files) {
@@ -70,6 +72,24 @@ for (const path of files) {
   // The wrong type here means an unstyled site.
   if (path.endsWith('.css')) expect(path, 'type', type(response), 'text/css');
   expect(path, 'cache', response.headers.get('cache-control'), 'public, max-age=31536000, immutable');
+}
+
+// The editor. On the live site Cloudflare Access must send strangers to its login page; a
+// server without Access in front, like the image in CI, must serve the editor itself.
+const { response: admin, body: editor } = await get('/admin/');
+if (new URL(base).hostname === 'mrcupp.com') {
+  expect('/admin/', 'status', admin.status, 302);
+  expect('/admin/', 'asks for a login', /^https:\/\/[\w-]+\.cloudflareaccess\.com\//.test(admin.headers.get('location') ?? ''), true);
+} else {
+  expect('/admin/', 'status', admin.status, 200);
+  expect('/admin/', 'cache', admin.headers.get('cache-control'), 'no-cache');
+  expect('/admin/', 'hidden from search', admin.headers.get('x-robots-tag'), 'noindex');
+  expect('/admin/', 'only talks to GitHub', /connect-src 'self' blob: data: https:\/\/api\.github\.com https:\/\/www\.githubstatus\.com;/.test(policy(admin)), true);
+  const script = editor.match(/src="(\/admin\/assets\/[^"]+\.js)"/)?.[1];
+  expect('/admin/', 'loads its script from here', Boolean(script), true);
+  const { response } = await get(script ?? '/admin/assets/missing.js');
+  expect('the editor script', 'status', response.status, 200);
+  expect('the editor script', 'cache', response.headers.get('cache-control'), 'private, max-age=31536000, immutable');
 }
 
 for (const problem of problems) console.error(`✗ ${problem}`);

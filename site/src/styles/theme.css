@@ -293,6 +293,10 @@ a.project-card:hover, .content a.project-card:hover { border-color: var(--accent
 .instagram-card-text { flex: 1 1 auto; }
 .instagram-card-cta { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); white-space: nowrap; }
 
+/* The post itself: Instagram's bar, then a 4:5 picture. */
+.instagram-post { container-type: inline-size; max-width: 328px; margin: 1.25rem 0; }
+.instagram-post iframe { display: block; width: 100%; height: calc(125cqw + 54px); }
+
 /* Project page logos */
 .project-logo { margin: 0 0 1.75rem; }
 .project-logo img { max-height: 150px; width: auto; }

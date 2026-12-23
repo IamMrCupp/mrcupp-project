@@ -9,7 +9,8 @@ import { preview } from 'astro';
 const axe = await readFile(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const pages = [];
 for (const file of await readdir('dist', { recursive: true })) {
-  if (!file.endsWith('.html')) continue;
+  // The editor has its own check, in editor.mjs.
+  if (!file.endsWith('.html') || file.startsWith('admin/')) continue;
   // Redirects send the browser elsewhere before there's anything to check.
   if ((await readFile(`dist/${file}`, 'utf8')).includes('http-equiv="refresh"')) continue;
   pages.push(`/${file.replace(/index\.html$/, '')}`);
@@ -20,7 +21,8 @@ const server = await preview({ root: '.', logLevel: 'error', server: { port: 432
 const base = `http://localhost:${server.port}`;
 const browser = await chromium.launch({ channel: 'chrome' });
 const problems = new Map();
-// Embeds load these. They're blocked here, so the check doesn't depend on someone else's site.
+// Embeds show these in a frame. They're blocked here, so the check doesn't depend on someone
+// else's site. Anything but a frame is a problem: an outside script could read the editor's login.
 const EMBED_HOSTS = ['w.soundcloud.com', 'www.instagram.com'];
 const report = (problem, page) => problems.set(problem, [...(problems.get(problem) ?? []), page]);
 
@@ -31,7 +33,8 @@ async function checkPages(size, queue) {
   const page = await context.newPage();
   await page.route((url) => url.origin !== base, (route) => {
     const { hostname } = new URL(route.request().url());
-    if (!EMBED_HOSTS.includes(hostname)) report(`outside request to ${hostname}`, new URL(page.url()).pathname);
+    const frame = route.request().resourceType() === 'document';
+    if (!frame || !EMBED_HOSTS.includes(hostname)) report(`outside request to ${hostname}`, new URL(page.url()).pathname);
     return route.abort();
   });
   page.on('pageerror', (error) => report(`script error: ${error.message}`, new URL(page.url()).pathname));

@@ -2,6 +2,7 @@
 *
 !site/src/
 !site/public/
+!site/cms/
 !site/nginx/
 !site/astro.config.mjs
 !site/tsconfig.json

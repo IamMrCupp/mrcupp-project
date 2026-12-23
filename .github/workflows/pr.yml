@@ -70,3 +70,6 @@ jobs:
 
       - name: Check every page in Chrome
         run: npm run check:browser
+
+      - name: Edit and write posts in the editor
+        run: npm run check:editor
