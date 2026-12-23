@@ -1,0 +1,40 @@
+# site/
+
+The Astro version of mrcupp.com, being built next to the Hugo one in `sitecode/`. **It isn't live yet** — the container image still comes from Hugo.
+
+Write posts and pages in `sitecode/content/` as usual. Every build here converts them again, so `src/content/` and `public/` are generated and ignored by Git. Don't edit them.
+
+## Run it
+
+Needs Node 22 (`.nvmrc`).
+
+```
+cd site
+npm ci
+npm run dev
+```
+
+## Check it against Hugo
+
+```
+npm test
+npm run build
+npm run check:links
+hugo --source ../sitecode --destination /tmp/hugo-out
+npm run check:parity -- /tmp/hugo-out
+```
+
+The parity check compares every file, then each page's title, text, heading anchors, links and images. What Astro doesn't build yet is listed at the top of `scripts/parity.mjs`, with the issue that adds it. The check fails when something on that list isn't missing any more, so the list only gets shorter.
+
+## Embeds
+
+Shortcodes become directives in plain Markdown:
+
+```md
+:amzn[YIHUA 948-II]{asin="B07RNL7YT9"}
+::soundcloud{track="2397087048"}
+::instagram{id="DdVBnCxGKUm" caption="SDJA BBQ"}
+::cta{href="https://yolorepair.com/" label="Visit yolorepair.com"}
+```
+
+One colon goes inside a sentence, two go on a line of their own. A misspelled `::name` fails the build. They're placeholders until the embeds land.

@@ -1,0 +1,9 @@
+---
+import Entry from '../../layouts/Entry.astro';
+import { getPosts } from '../../lib/content';
+
+export const getStaticPaths = async () =>
+  (await getPosts()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+---
+
+<Entry entry={Astro.props.entry} />
