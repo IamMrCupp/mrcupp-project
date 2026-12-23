@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.15.0](https://github.com/IamMrCupp/mrcupp-project/compare/v1.14.6...v1.15.0) (2026-12-23)
+
+
+### Features
+
+* add Patreon link to site footer ([df9a4f0](https://github.com/IamMrCupp/mrcupp-project/commit/df9a4f0635512b721ca43979cc5f4a0cef45244a))
+* add Patreon link to site footer ([866aa1b](https://github.com/IamMrCupp/mrcupp-project/commit/866aa1bb1ec65415253fdf50d2e4915377850d53))
+* set Patreon handle in site params ([952e460](https://github.com/IamMrCupp/mrcupp-project/commit/952e460857c26199d7e4ea2f906e7e43372e3f54))
+
+
+### Content
+
+* **projects:** add Castwright, duplexchat and bench-stream; the bench is live ([0be86a8](https://github.com/IamMrCupp/mrcupp-project/commit/0be86a803046ac80214b4458d16b5dd56ce48473)), refs [#132](https://github.com/IamMrCupp/mrcupp-project/issues/132)
+* **projects:** rename duplexchat to Chatwright, add the new Castwright plugins, correct burnwright's hardware status ([08a47c9](https://github.com/IamMrCupp/mrcupp-project/commit/08a47c9589ac48967de7bbad25a0730badb03681))
+
 ## [1.14.6](https://github.com/IamMrCupp/mrcupp-project/compare/v1.14.5...v1.14.6) (2026-11-24)
 
 
