@@ -10,7 +10,7 @@ interface Props {
 const { title, entries } = Astro.props;
 ---
 
-<Base title={title}>
+<Base title={title} feed={`${Astro.url.pathname}index.xml`}>
   <header class="page-header">
     <div class="section-wrap"><h1 class="page-title">{title}</h1></div>
   </header>

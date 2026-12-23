@@ -6,6 +6,8 @@ import embeds from './src/lib/embeds.mjs';
 export default defineConfig({
   site: 'https://mrcupp.com',
   trailingSlash: 'always',
+  // Empty on the old site, but it was in the sitemap.
+  redirects: { '/categories/': '/tags/' },
   // Real files, never inlined: a strict content security policy can then allow them.
   build: { inlineStylesheets: 'never' },
   vite: { build: { assetsInlineLimit: 0 } },

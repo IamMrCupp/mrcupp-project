@@ -1,6 +1,6 @@
 ---
 import { render } from 'astro:content';
-import type { Entry } from '../lib/content';
+import { entrySummary, type Entry } from '../lib/content';
 import { formatDate, readingTime, tagSlug } from '../lib/format.mjs';
 import Base from './Base.astro';
 
@@ -8,11 +8,16 @@ interface Props {
   entry: Entry;
 }
 const { entry } = Astro.props;
-const { title, subtitle, date, tags } = entry.data;
+const { title, subtitle, date, tags, image } = entry.data;
 const { Content } = await render(entry);
 ---
 
-<Base title={title} description={subtitle}>
+<Base
+  title={title}
+  description={entrySummary(entry, 200)}
+  image={image}
+  article={entry.collection === 'post' ? { published: entry.data.date, tags } : undefined}
+>
   <header class="page-header">
     <div class="section-wrap">
       {entry.collection === 'post' && (

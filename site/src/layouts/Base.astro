@@ -8,13 +8,20 @@ import '@fontsource/share-tech-mono/400.css';
 import '../styles/theme.css';
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
+import ShareTags from '../components/ShareTags.astro';
 import { site } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  article?: { published: Date; tags: string[] };
+  /** This page's own feed. Pages without one point at the feed for the whole site. */
+  feed?: string;
+  /** For the 404 page, which has no address of its own. */
+  unlisted?: boolean;
 }
-const { title, description = site.subtitle } = Astro.props;
+const { title, description = site.subtitle, image, article, feed = '/index.xml', unlisted } = Astro.props;
 ---
 
 <!doctype html>
@@ -24,6 +31,10 @@ const { title, description = site.subtitle } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title ? `${title} | ${site.title}` : `${site.title} · ${site.subtitle}`}</title>
     <meta name="description" content={description} />
+    {unlisted
+      ? <meta name="robots" content="noindex" />
+      : <ShareTags title={title ?? site.title} description={description} image={image} article={article} />}
+    <link rel="alternate" type="application/rss+xml" href={feed} title={site.title} />
     <link rel="icon" href="/img/favicon.ico" />
   </head>
   <body>

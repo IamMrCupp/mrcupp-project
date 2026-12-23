@@ -8,7 +8,7 @@ export const entryHref = (entry: Entry) => `/${entry.collection}/${entry.id}/`;
 export const entrySummary = (entry: Entry, length = 140) =>
   entry.data.subtitle ?? truncate(plainText(entry.rendered?.html ?? ''), length);
 
-const newestFirst = (a: Entry, b: Entry) =>
+export const newestFirst = (a: Entry, b: Entry) =>
   (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0) || a.data.title.localeCompare(b.data.title);
 
 export const getPosts = async () => (await getCollection('post')).sort(newestFirst);

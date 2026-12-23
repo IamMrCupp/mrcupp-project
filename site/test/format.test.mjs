@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { formatDate, plainText, readingTime, tagSlug, tagTitle, truncate } from '../src/lib/format.mjs';
+import { formatDate, openingHtml, plainText, readingTime, tagSlug, tagTitle, truncate } from '../src/lib/format.mjs';
 
 test('shows the day the post was written on, wherever the build runs', () => {
   assert.equal(formatDate(new Date('2026-09-14')), '2026 · Sep 14');
@@ -18,4 +18,10 @@ test('plain text', () => {
   assert.equal(readingTime(`<p>${'word '.repeat(214)}</p>`), 2);
   assert.equal(truncate('one two three', 9), 'one two …');
   assert.equal(truncate('short', 9), 'short');
+});
+
+test('the opening of an entry ends with the paragraph that passes the word count', () => {
+  const html = '<h2 id="a">Two words</h2>\n<p>one two</p>\n<p>three four</p>\n<p>five</p>';
+  assert.equal(openingHtml(html, 5), '<h2 id="a">Two words</h2>\n<p>one two</p>\n<p>three four</p>');
+  assert.equal(openingHtml(html, 100), html);
 });

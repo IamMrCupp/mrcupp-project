@@ -1,6 +1,7 @@
 // Site-wide settings, the menu and the social links.
 export const site = {
   title: 'IamMrCupp',
+  author: 'Aaron Cupp',
   subtitle: 'Personal Website for Aaron Cupp',
   logo: '/img/iammrcupp-green-cyberpunk-game-style-800x800.png',
   license: 'CC BY-SA',
