@@ -7,10 +7,12 @@
   },
   "scripts": {
     "dev": "astro dev --force",
-    "build": "astro build --force",
+    "cms": "vite cms",
+    "build": "astro build --force && vite build cms",
     "preview": "astro preview",
     "test": "node --test 'test/*.test.mjs'",
     "check:browser": "node scripts/browser.mjs",
+    "check:editor": "node scripts/editor.mjs",
     "check:links": "node scripts/links.mjs",
     "check:served": "node scripts/smoke.mjs"
   },
@@ -20,10 +22,12 @@
     "@fontsource/exo-2": "5.3.1",
     "@fontsource/orbitron": "5.3.1",
     "@fontsource/share-tech-mono": "5.3.1",
+    "@sveltia/cms": "5.19.0",
     "astro": "7.5.3",
     "github-slugger": "2.0.0",
     "remark-directive": "4.0.0",
-    "unist-util-visit": "5.2.0"
+    "unist-util-visit": "5.2.0",
+    "vite": "8.4.5"
   },
   "devDependencies": {
     "axe-core": "4.14.1",

@@ -56,7 +56,7 @@ const EMBEDS = {
     form: 'leafDirective',
     required: { id: /^[\w-]+$/ },
     optional: { caption: TEXT, embed: FLAG },
-    render: ({ id, caption = 'View this post on Instagram', embed }, { first }) => {
+    render: ({ id, caption = 'View this post on Instagram', embed }) => {
       const url = `https://www.instagram.com/p/${id}/`;
       if (!embed) {
         return el('a', { className: ['embed', 'instagram-card'], href: url, target: '_blank', rel: 'noopener' },
@@ -64,11 +64,9 @@ const EMBEDS = {
           el('span', { className: ['instagram-card-text'] }, caption), ' ',
           el('span', { className: ['instagram-card-cta'] }, 'Open →'));
       }
-      // Loads Meta's script. It swaps the blockquote for the post; the link is there if it's blocked.
+      // A frame, not Instagram's script: a script here could read the editor's login (see cms/).
       return el('div', { className: ['embed', 'instagram-post'] },
-        el('blockquote', { className: ['instagram-media'], 'data-instgrm-permalink': url, 'data-instgrm-version': '14' },
-          el('a', { href: url, target: '_blank', rel: 'noopener' }, caption)),
-        ...(first('instagram-script') ? [el('script', { async: true, src: 'https://www.instagram.com/embed.js' })] : []));
+        el('iframe', { title: `Instagram: ${caption}`, loading: 'lazy', src: `${url}embed/` }));
     },
   },
   cta: {
@@ -104,8 +102,6 @@ function problem({ required = {}, optional = {}, oneOf = {} }, attributes) {
 export default function embeds() {
   return (tree, file) => {
     const source = String(file.value);
-    const seen = new Set();
-    const first = (key) => !seen.has(key) && Boolean(seen.add(key));
 
     visit(tree, ['textDirective', 'leafDirective', 'containerDirective'], (node, index, parent) => {
       const embed = Object.hasOwn(EMBEDS, node.name) ? EMBEDS[node.name] : undefined;
@@ -125,7 +121,7 @@ export default function embeds() {
       if (wrong) file.fail(`${node.name} ${wrong}`, node);
       if (embed.form === 'textDirective' && !node.children.length) file.fail(`${node.name} needs a [label]`, node);
 
-      const { tagName, properties, children } = embed.render(attributes, { first });
+      const { tagName, properties, children } = embed.render(attributes);
       node.data = { hName: tagName, hProperties: properties };
       // Text embeds keep their own children: that's the label.
       if (embed.form === 'leafDirective') node.data.hChildren = children;

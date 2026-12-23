@@ -32,10 +32,10 @@ test('instagram: a link card by default, with nothing loaded from Meta', async (
   assert.doesNotMatch(card, /<script/);
 });
 
-test('instagram: real embeds load the script once per page', async () => {
-  const page = await html('::instagram{id="A" embed="true"}\n\n::instagram{id="B" embed="true"}');
-  assert.equal(page.match(/<blockquote/g).length, 2);
-  assert.equal(page.match(/<script/g).length, 1);
+test('instagram: a real embed is a frame, never a script', async () => {
+  const post = await html('::instagram{id="A" embed="true" caption="Laser test"}');
+  assert.match(post, /<iframe title="Instagram: Laser test" loading="lazy" src="https:\/\/www\.instagram\.com\/p\/A\/embed\/"/);
+  assert.doesNotMatch(post, /<script/);
 });
 
 test('cta and figure', async () => {
