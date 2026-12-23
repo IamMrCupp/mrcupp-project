@@ -17,22 +17,31 @@ jobs:
       - name: Set up Docker buildx
         uses: docker/setup-buildx-action@v4
 
-      - name: Build (no push) — validates the Hugo build + image
+      - name: Build the image (no push)
         uses: docker/build-push-action@v7
         with:
           context: .
           target: prod
           platforms: linux/amd64
           push: false
+          load: true
+          tags: site:pr
 
-  # The Astro site in site/, checked against what Hugo builds from the same content.
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: site/.nvmrc
+
+      - name: Check the running image
+        run: |
+          docker run --detach --name site --publish 8000:80 site:pr
+          curl --silent --fail --output /dev/null --retry 10 --retry-all-errors --retry-delay 1 http://localhost:8000/
+          node site/scripts/smoke.mjs http://localhost:8000
+
   astro:
     runs-on: ubuntu-latest
     env:
       ASTRO_TELEMETRY_DISABLED: 1
-      # The version the live image builds with.
-      HUGO_VERSION: 0.154.5
-      HUGO_SHA256: 372d2f0538b24d2bb9285f0583c1e3b02d023ec2c2b8eb90e5c3bbfb3139fb13
     defaults:
       run:
         working-directory: site
@@ -61,13 +70,3 @@ jobs:
 
       - name: Check every page in Chrome
         run: npm run check:browser
-
-      - name: Build with Hugo
-        run: |
-          curl -fsSL -o "$RUNNER_TEMP/hugo.tar.gz" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
-          echo "${HUGO_SHA256}  $RUNNER_TEMP/hugo.tar.gz" | sha256sum --check
-          tar -xzf "$RUNNER_TEMP/hugo.tar.gz" -C "$RUNNER_TEMP" hugo
-          "$RUNNER_TEMP/hugo" --source ../sitecode --destination "$RUNNER_TEMP/hugo-out"
-
-      - name: Compare Astro with Hugo
-        run: npm run check:parity -- "$RUNNER_TEMP/hugo-out"

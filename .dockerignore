@@ -1,4 +1,10 @@
-node_modules
-npm-debug.log
-# Not part of the live image until the cutover
-site
+# Allowlist: only what the build and nginx need.
+*
+!site/src/
+!site/public/
+!site/nginx/
+!site/astro.config.mjs
+!site/tsconfig.json
+!site/package.json
+!site/package-lock.json
+**/.DS_Store

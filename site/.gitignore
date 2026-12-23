@@ -1,5 +1,2 @@
-# Generated from sitecode/ on every build until the cutover (see README.md)
-src/content/
-public/
 .astro/
 dist/
