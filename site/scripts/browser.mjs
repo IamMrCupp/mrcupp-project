@@ -16,6 +16,8 @@ const server = await preview({ root: '.', logLevel: 'error', server: { port: 432
 const base = `http://localhost:${server.port}`;
 const browser = await chromium.launch({ channel: 'chrome' });
 const problems = new Map();
+// Embeds load these. They're blocked here, so the check doesn't depend on someone else's site.
+const EMBED_HOSTS = ['w.soundcloud.com', 'www.instagram.com'];
 const report = (problem, page) => problems.set(problem, [...(problems.get(problem) ?? []), page]);
 
 const sizes = { phone: { width: 375, height: 812 }, desktop: { width: 1280, height: 800 } };
@@ -23,17 +25,17 @@ const sizes = { phone: { width: 375, height: 812 }, desktop: { width: 1280, heig
 async function checkPages(size, queue) {
   const context = await browser.newContext({ viewport: sizes[size] });
   const page = await context.newPage();
-  page.on('request', (request) => {
-    if (/^https?:/.test(request.url()) && !request.url().startsWith(base)) {
-      report(`outside request to ${new URL(request.url()).hostname}`, new URL(page.url()).pathname);
-    }
+  await page.route((url) => url.origin !== base, (route) => {
+    const { hostname } = new URL(route.request().url());
+    if (!EMBED_HOSTS.includes(hostname)) report(`outside request to ${hostname}`, new URL(page.url()).pathname);
+    return route.abort();
   });
   page.on('pageerror', (error) => report(`script error: ${error.message}`, new URL(page.url()).pathname));
   for (let path; (path = queue.pop());) {
     await page.goto(base + path);
     await page.evaluate(axe);
     const { violations } = await page.evaluate(() =>
-      window.axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }));
+      window.axe.run({ iframes: false, runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }));
     for (const { id, help, nodes } of violations) report(`${size}: ${id} (${help}), e.g. ${nodes[0].target}`, path);
     const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (extra > 0) report(`${size}: scrolls sideways by ${extra}px`, path);

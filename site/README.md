@@ -41,9 +41,17 @@ Shortcodes become directives in plain Markdown:
 
 ```md
 :amzn[YIHUA 948-II]{asin="B07RNL7YT9"}
+:ali[Nozzle set]{item="1005001234567890"}
 ::soundcloud{track="2397087048"}
+::soundcloud{playlist="1342914016"}
 ::instagram{id="DdVBnCxGKUm" caption="SDJA BBQ"}
+::instagram{id="DJmgI3DJqON" embed="true"}
 ::cta{href="https://yolorepair.com/" label="Visit yolorepair.com"}
+::figure{src="/img/audiophore-logo.png" alt="Audiophore"}
 ```
 
-One colon goes inside a sentence, two go on a line of their own. A misspelled `::name` fails the build. They're placeholders until the embeds land.
+One colon goes inside a sentence, two go on a line of their own. A misspelled `::name`, a missing attribute or a bad value fails the build and says where.
+
+- Affiliate IDs live in `src/data/affiliate.mjs`, and only there.
+- `::instagram` is a plain link card. Adding `embed="true"` shows the real post, which loads Meta's script on that page.
+- `::cta` also takes `outline="true"`, and `::figure` takes `class` and `caption`.

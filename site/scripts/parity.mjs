@@ -1,5 +1,5 @@
 // Compares the Astro build with the Hugo build: every file, and each page's title,
-// date, text, heading anchors, links and images. Usage: node scripts/parity.mjs <hugo-dir> [astro-dir]
+// date, text, heading anchors, links, images and embeds. Usage: node scripts/parity.mjs <hugo-dir> [astro-dir]
 import { readdir, readFile } from 'node:fs/promises';
 import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,35 +16,32 @@ const NOT_YET = [
 // Built, but under a new name.
 const RENAMED = [/^css\/theme\.css$/];
 
-// Embeds are placeholders until #137, so both sides are compared without them.
-const HUGO_EMBEDS = '.embed, .btn, figure, iframe, script, style';
-const ASTRO_EMBEDS = 'div[data-embed]';
-
 const SITE = 'https://mrcupp.com';
 const local = (url) => (url.startsWith(SITE) ? url.slice(SITE.length) || '/' : url);
 
-export function read(html, { article, title, embeds }) {
+// What makes an embed work. Other attributes can improve without counting as a difference.
+const EMBEDS = 'iframe, .instagram-media, a[target], .btn, figure';
+const EMBED_ATTRIBUTES = ['class', 'href', 'src', 'height', 'target', 'rel', 'data-instgrm-permalink'];
+
+export function read(html) {
   // By default this parser leaves the markup inside <pre> as text.
   const root = parse(html, { blockTextElements: { script: true, style: true } });
-  const body = root.querySelector(article);
-  if (!body) throw new Error(`no ${article}`);
-  for (const node of body.querySelectorAll(`${embeds}, .tag-list`)) node.remove();
+  const body = root.querySelector('article');
+  if (!body) throw new Error('no <article>');
+  for (const node of body.querySelectorAll('script, style, .tag-list, .instagram-media > *')) node.remove();
   return {
-    title: root.querySelector(title)?.text.trim(),
+    title: root.querySelector('.page-title')?.text.trim(),
     // The date and reading time above a post.
     meta: root.querySelector('.post-meta-top')?.text.replace(/\s+/g, '') ?? '',
     // Astro curls the quote in 18", Hugo doesn't. Not a difference worth keeping.
     text: body.text.replace(/\s+/g, '').replace(/[“”]/g, '"'),
     anchors: body.querySelectorAll('h1,h2,h3,h4,h5,h6').map((h) => h.id),
-    // Amazon links are placeholders too. Their labels still count as text.
-    links: body.querySelectorAll('a[href]').map((a) => local(a.getAttribute('href')))
-      .filter((href) => !href.startsWith('https://www.amazon.com/dp/')),
-    images: body.querySelectorAll('img').map((img) => local(img.getAttribute('src'))),
+    links: body.querySelectorAll('a[href]').map((a) => local(a.getAttribute('href'))),
+    images: body.querySelectorAll('img').map((img) => [local(img.getAttribute('src')), img.getAttribute('alt')]),
+    embeds: body.querySelectorAll(EMBEDS).map((node) =>
+      [node.rawTagName, ...EMBED_ATTRIBUTES.map((name) => node.getAttribute(name)).filter(Boolean)]),
   };
 }
-
-const HUGO = { article: 'article', title: '.page-title', embeds: HUGO_EMBEDS };
-const ASTRO = { article: 'article', title: '.page-title', embeds: ASTRO_EMBEDS };
 
 function firstDifference(a, b) {
   if (typeof a !== 'string') [a, b] = [JSON.stringify(a), JSON.stringify(b)];
@@ -81,14 +78,18 @@ async function main() {
 
   const pages = [...hugo].filter((f) => /^(page|post)\/[^/]+\/index\.html$/.test(f) && astro.has(f));
   if (!pages.length) problems.push(`no pages to compare in ${hugoDir}`);
+  let embeds = 0;
   for (const f of pages) {
-    const before = read(await readFile(join(hugoDir, f), 'utf8'), HUGO);
-    const after = read(await readFile(join(astroDir, f), 'utf8'), ASTRO);
+    const before = read(await readFile(join(hugoDir, f), 'utf8'));
+    const after = read(await readFile(join(astroDir, f), 'utf8'));
+    embeds += before.embeds.length;
     for (const problem of compare(before, after)) problems.push(`${f}: ${problem}`);
   }
 
+  if (!embeds) problems.push('no embeds found, so they were not compared');
+
   for (const problem of problems) console.error(`✗ ${problem}`);
-  console.log(`${hugo.size} Hugo files, ${missing.length} not built yet, ${pages.length} pages compared, ${problems.length} problems`);
+  console.log(`${hugo.size} Hugo files, ${missing.length} not built yet, ${pages.length} pages and ${embeds} embeds compared, ${problems.length} problems`);
   process.exitCode = problems.length ? 1 : 0;
 }
 

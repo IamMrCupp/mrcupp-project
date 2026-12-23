@@ -10,7 +10,7 @@
     "predev": "npm run content",
     "dev": "astro dev",
     "prebuild": "npm run content",
-    "build": "astro build",
+    "build": "astro build --force",
     "preview": "astro preview",
     "test": "node --test 'test/*.test.mjs'",
     "check:browser": "node scripts/browser.mjs",
@@ -30,8 +30,6 @@
     "axe-core": "4.14.1",
     "linkinator": "8.1.0",
     "node-html-parser": "9.0.22",
-    "playwright-core": "1.66.1",
-    "remark-parse": "11.0.0",
-    "unified": "11.0.5"
+    "playwright-core": "1.66.1"
   }
 }
