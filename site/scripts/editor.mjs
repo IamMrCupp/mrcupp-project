@@ -80,8 +80,10 @@ try {
   for (const id of EDITED) {
     const [collection, slug] = id.split('/');
     await page.evaluate((hash) => { location.hash = hash; }, `#/collections/${collection}/entries/${slug}`);
-    const subtitle = page.getByRole('textbox', { name: 'Subtitle' });
-    await subtitle.fill('Edited in the browser');
+    // The last entry's form stays up until this one is ready, so wait for the right title.
+    const title = original[id].match(/^title: "?(.*?)"?$/m)[1];
+    await page.waitForFunction((wanted) => [...document.querySelectorAll('input')].some(({ value }) => value === wanted), title);
+    await page.getByRole('textbox', { name: 'Subtitle' }).fill('Edited in the browser');
     const [, body] = split(await saved(`${ROOT}${id}.md`, 'Edited in the browser'));
     // It adds the line ending some files are missing. Nothing else in the text may change.
     if (body !== `${split(original[id])[1].trimEnd()}\n`) problems.push(`${id}: saving changed the text`);
@@ -89,6 +91,7 @@ try {
 
   // A new post, with a button added through its form in the rich text view.
   await page.evaluate(() => { location.hash = '#/collections/post/new'; });
+  await page.getByText(/^Creating/).waitFor();
   await page.getByRole('textbox', { name: 'Title', exact: true }).fill('Testing: the Editor');
   const text = page.getByRole('group', { name: /Text\W+Field/ });
   await text.getByRole('textbox', { name: 'Text' }).fill('Written in **Markdown**.\n\n');
@@ -122,5 +125,5 @@ $`));
   await server.stop();
 }
 for (const problem of problems) console.error(`✗ ${problem}`);
-console.log(`${EDITED.length} entries edited and one written, ${problems.length} problems`);
+console.log(`Editor checked with ${EDITED.length} edits and one new post, ${problems.length} problems`);
 process.exitCode = problems.length ? 1 : 0;
