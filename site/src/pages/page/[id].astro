@@ -3,7 +3,7 @@ import Entry from '../../layouts/Entry.astro';
 import { getPages } from '../../lib/content';
 
 export const getStaticPaths = async () =>
-  (await getPages()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+  (await getPages()).filter(({ id }) => id !== 'projects').map((entry) => ({ params: { id: entry.id }, props: { entry } }));
 ---
 
 <Entry entry={Astro.props.entry} />

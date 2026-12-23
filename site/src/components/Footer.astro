@@ -1,7 +1,12 @@
 ---
-import { menu, site, social } from '../data/site';
+import { site, social } from '../data/site';
+import { getMenu } from '../lib/projects';
 
-const links = menu.flatMap((item) => ('children' in item ? item.children : [item]));
+const links = (await getMenu()).flatMap((item) => {
+  if (!('children' in item)) return [item];
+  // "Overview" means nothing outside its menu, so use the menu's name.
+  return item.children.map((link) => (link.name === 'Overview' ? { ...link, name: item.name } : link));
+});
 ---
 
 <footer class="site-footer">

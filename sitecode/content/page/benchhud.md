@@ -2,6 +2,13 @@
 title: benchhud
 subtitle: A heads-up display for the microsoldering bench
 comments: false
+project:
+  group: electronics
+  order: 1
+  summary: "a heads-up display for the microsoldering bench: scope, thermal fusion, instrument telemetry, flash dumps, and known-good comparisons in one window, composited straight into a stream."
+  status: "In use on the bench"
+  featured: 3
+  menu: true
 ---
 
 ### Links

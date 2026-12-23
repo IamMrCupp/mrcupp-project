@@ -26,13 +26,16 @@ export function read(html) {
   const root = parseHtml(html);
   const body = root.querySelector('article');
   if (!body) throw new Error('no <article>');
-  for (const node of body.querySelectorAll('script, style, .tag-list, .instagram-media > *')) node.remove();
+  for (const node of body.querySelectorAll('script, style, .tag-list, .instagram-media > *, .project-status, .project-away')) node.remove();
+  // The Projects page is cards now, so there's no dash between a name and its summary.
+  const isProjects = root.querySelector('link[rel=canonical]')?.getAttribute('href') === `${SITE}/page/projects/`;
+  const text = isProjects ? body.text.replace(/[—`]/g, '') : body.text;
   return {
     title: root.querySelector('.page-title')?.text.trim(),
     // The date and reading time above a post.
     meta: root.querySelector('.post-meta-top')?.text.replace(/\s+/g, '') ?? '',
     // Astro curls the quote in 18", Hugo doesn't. Not a difference worth keeping.
-    text: body.text.replace(/\s+/g, '').replace(/[“”]/g, '"'),
+    text: text.replace(/\s+/g, '').replace(/[“”]/g, '"'),
     anchors: body.querySelectorAll('h1,h2,h3,h4,h5,h6').map((h) => h.id),
     links: body.querySelectorAll('a[href]').map((a) => local(a.getAttribute('href'))),
     images: body.querySelectorAll('img').map((img) => [local(img.getAttribute('src')), img.getAttribute('alt')]),
@@ -71,7 +74,8 @@ export function readFeed(source) {
       title: entry.title,
       // Hugo dates undated pages to the year 1.
       time: !entry.pubDate || entry.pubDate.includes(' 0001 ') ? null : new Date(entry.pubDate).valueOf(),
-      text: words(entry.description),
+      // In the feed, Astro's Projects item is the introduction without the list.
+      text: entry.link === `${SITE}/page/projects/` ? '' : words(entry.description),
     };
   });
   return {

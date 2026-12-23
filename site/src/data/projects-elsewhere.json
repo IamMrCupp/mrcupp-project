@@ -1,0 +1,36 @@
+[
+  {
+    "id": "bench-stream",
+    "name": "bench-stream",
+    "url": "https://github.com/IamMrCupp/bench-stream",
+    "group": "electronics",
+    "order": 7,
+    "summary": "the small stuff that keeps the bench's stream running: go-live helpers, a scene switcher that follows the scope arm, mic recovery, a Mevo relay, and udev rules that put the cameras back after a replug."
+  },
+  {
+    "id": "announcewright",
+    "name": "Announcewright",
+    "url": "https://github.com/castwright/announcewright",
+    "group": "streaming",
+    "order": 3,
+    "summary": "one \"I'm live\" message to Discord, Bluesky, Threads, Facebook, Instagram, Twitch and YouTube, with a retry for whatever didn't land."
+  },
+  {
+    "id": "spritewright",
+    "name": "Spritewright",
+    "url": "https://github.com/castwright/spritewright",
+    "group": "streaming",
+    "order": 4,
+    "summary": "chat avatars that walk around on stream, on Linux too. New.",
+    "status": "New"
+  },
+  {
+    "id": "questwright",
+    "name": "Questwright",
+    "url": "https://github.com/castwright/questwright",
+    "group": "streaming",
+    "order": 5,
+    "summary": "an idle RPG viewers play while they watch, grown out of annoybots. Early — not stream-ready yet.",
+    "status": "Early"
+  }
+]

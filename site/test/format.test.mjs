@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { formatDate, openingHtml, plainText, readingTime, tagSlug, tagTitle, truncate } from '../src/lib/format.mjs';
+import { curly, formatDate, openingHtml, plainText, readingTime, tagSlug, tagTitle, truncate } from '../src/lib/format.mjs';
 
 test('shows the day the post was written on, wherever the build runs', () => {
   assert.equal(formatDate(new Date('2026-09-14')), '2026 · Sep 14');
@@ -24,4 +24,8 @@ test('the opening of an entry ends with the paragraph that passes the word count
   const html = '<h2 id="a">Two words</h2>\n<p>one two</p>\n<p>three four</p>\n<p>five</p>';
   assert.equal(openingHtml(html, 5), '<h2 id="a">Two words</h2>\n<p>one two</p>\n<p>three four</p>');
   assert.equal(openingHtml(html, 100), html);
+});
+
+test('curly quotes', () => {
+  assert.equal(curly('it\'s one "I\'m live" message'), 'it’s one “I’m live” message');
 });

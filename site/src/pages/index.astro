@@ -1,47 +1,86 @@
 ---
-// The current homepage, carried over as is. The new one is issue #139.
+// The words are in data/home.json. Software cards are the projects marked `featured`.
 import EntryCard from '../components/EntryCard.astro';
-import { site } from '../data/site';
+import ProjectCard from '../components/ProjectCard.astro';
+import home from '../data/home.json';
+import { site, support, watch } from '../data/site';
 import Base from '../layouts/Base.astro';
 import { getPosts } from '../lib/content';
+import { curly } from '../lib/format.mjs';
+import { getProjects } from '../lib/projects';
 
+const featured = (await getProjects())
+  .filter((project) => project.featured)
+  .sort((a, b) => a.featured! - b.featured!);
 const latest = (await getPosts()).slice(0, 3);
-const explore = [
-  ['/page/music/', 'Music & DJing', 'Sets, mixes, and the sounds I play out.'],
-  ['/page/visuals/', 'Visuals & VJing', 'Live visuals and the rigs behind them.'],
-  ['/page/electronics/', 'Electronics & Repair', 'Board-level repair, now open as YOLO Electronics Repair — plus the bench behind it.'],
-  ['/page/projects/', 'Projects', 'Tech-Noid Systems, the repair bench, printed fixtures, & more.'],
-];
 ---
 
 <Base>
   <section class="hero">
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="hero-content">
-      <h1><img src={site.logo} alt={site.title} class="hero-logo" width="200" height="200" /></h1>
-      <div class="hero-tag">// {site.subtitle}</div>
-      <p class="hero-sub">
-        Music · Visuals · Electronics · Infrastructure. DJ, VJ, board-repair bench, and
-        the infrastructure engineer behind all of it — where the career and the hobbies
-        keep overlapping.
-      </p>
+      <h1><img src={site.logo} alt={site.title} class="hero-logo" width="160" height="160" /></h1>
+      <p class="hero-sub">{curly(home.intro)}</p>
       <div class="hero-btns">
-        <a href="/page/about/" class="btn btn-solid">About Me</a>
-        <a href="/post/" class="btn">Read the Blog</a>
+        <a href="/page/projects/" class="btn btn-solid">See the projects</a>
+        <a href="/page/electronics-streaming/" class="btn">Watch the stream</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section alt-bg">
+    <div class="section-wrap">
+      <div class="section-header">
+        <h2 class="section-label">// Software</h2>
+        <a href="/page/projects/" class="section-more">All projects →</a>
+      </div>
+      <p class="home-lead">{curly(home.software)}</p>
+      <div class="project-grid">{featured.map((project) => <ProjectCard project={project} />)}</div>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="section-wrap home-pair">
+      <div class="home-panel">
+        <h2 class="section-label">// YOLO Electronics Repair</h2>
+        <p class="home-panel-title">{curly(home.repair.title)}</p>
+        <p>{curly(home.repair.text)}</p>
+        <div class="home-actions">
+          <a href="https://yolorepair.com/" class="btn btn-solid">Get something fixed</a>
+          <a href="/page/electronics-repair/" class="btn">What gets fixed</a>
+        </div>
+      </div>
+      <div class="home-panel">
+        <h2 class="section-label">// Watch</h2>
+        <p class="home-panel-title">{curly(home.watch.title)}</p>
+        <p>{curly(home.watch.text)}</p>
+        <div class="home-actions">
+          {watch.map(({ name, href }) => <a href={href} class="btn">{name}</a>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section alt-bg">
+    <div class="section-wrap">
+      <div class="section-header"><h2 class="section-label">// Music &amp; visuals</h2></div>
+      <div class="project-grid">
+        {home.music.map(({ title, text, href }) => (
+          <a href={href} class="nav-card">
+            <div class="nav-card-title"><span class="accent">&gt;</span> {title}</div>
+            <p>{curly(text)}</p>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="home-section">
     <div class="section-wrap">
-      <div class="section-header"><h2 class="section-label">// Explore</h2></div>
-      <div class="card-grid">
-        {explore.map(([href, title, text]) => (
-          <a href={href} class="nav-card">
-            <div class="nav-card-title"><span class="accent">&gt;</span> {title}</div>
-            <p>{text}</p>
-          </a>
-        ))}
+      <div class="section-header"><h2 class="section-label">// Support</h2></div>
+      <p class="home-lead">{curly(home.support)}</p>
+      <div class="home-actions">
+        {support.map(({ name, href }, index) => <a href={href} class:list={['btn', { 'btn-solid': index === 0 }]}>{name}</a>)}
       </div>
     </div>
   </section>
@@ -50,7 +89,7 @@ const explore = [
     <div class="section-wrap">
       <div class="section-header">
         <h2 class="section-label">// Latest</h2>
-        <a href="/post/" class="section-more">View All →</a>
+        <a href="/post/" class="section-more">All posts →</a>
       </div>
       <div class="post-grid">{latest.map((entry) => <EntryCard entry={entry} />)}</div>
     </div>

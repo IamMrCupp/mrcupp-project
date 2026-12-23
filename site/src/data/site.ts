@@ -38,17 +38,9 @@ export const menu: (MenuLink | MenuGroup)[] = [
     ],
   },
   {
-    // A shortlist, not an index. The Projects page carries all of them.
+    // Projects marked `menu: true` are added to this one.
     name: 'Projects',
-    children: [
-      { name: 'Overview', href: '/page/projects/' },
-      { name: 'Tech-Noid Systems', href: '/page/tech-noid-systems/' },
-      { name: 'obs-radio-output', href: '/page/obs-radio-output/' },
-      { name: 'Audiophore', href: '/page/audiophore/' },
-      { name: 'benchhud', href: '/page/benchhud/' },
-      { name: 'Castwright', href: '/page/castwright/' },
-      { name: 'annoybots', href: '/page/annoybots/' },
-    ],
+    children: [{ name: 'Overview', href: '/page/projects/' }],
   },
   { name: 'Tags', href: '/tags/' },
 ];
@@ -61,4 +53,13 @@ export const social: MenuLink[] = [
   { name: 'Twitch', href: 'https://www.twitch.tv/iammrcupp' },
   { name: 'YouTube', href: 'https://www.youtube.com/@IamMrCupp' },
   { name: 'Patreon', href: 'https://www.patreon.com/cw/IamMrCupp' },
+];
+
+/** Where the bench streams. */
+export const watch = social.filter(({ name }) => name === 'Twitch' || name === 'YouTube');
+
+export const support: MenuLink[] = [
+  { name: 'Patreon', href: 'https://www.patreon.com/cw/IamMrCupp' },
+  { name: 'Ko-fi', href: 'https://ko-fi.com/IamMrCupp' },
+  { name: 'Buy Me a Coffee', href: 'https://buymeacoffee.com/IamMrCupp' },
 ];

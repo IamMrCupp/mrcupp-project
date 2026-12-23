@@ -2,6 +2,13 @@
 title: burnwright
 subtitle: An open-source GUI for XGecu / MiniPRO chip programmers
 comments: false
+project:
+  group: electronics
+  order: 6
+  summary: "an open-source GUI for XGecu chip programmers, on macOS and Linux as well as Windows."
+  status: "Early"
+  featured: 2
+  menu: true
 ---
 
 ### Links

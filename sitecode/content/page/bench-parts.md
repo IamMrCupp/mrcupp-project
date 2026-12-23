@@ -2,6 +2,10 @@
 title: bench-parts
 subtitle: Self-hosted parts inventory for the repair bench
 comments: false
+project:
+  group: electronics
+  order: 2
+  summary: "self-hosted parts and test-gear inventory, with a REST API benchhud reads so stock shows up on the HUD."
 ---
 
 ### Links

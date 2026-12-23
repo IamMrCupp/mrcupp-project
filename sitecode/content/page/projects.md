@@ -65,7 +65,7 @@ The bench streams live, and it runs on software built for it.
   together.
 - [Clickfinity (OpenSCAD)](/page/clickfinity-openscad/) — magnet-free Gridfinity
   baseplates, fully parametric. It clicks, and it tiles.
-- [Snapmaker U1 tooling](/page/snapmaker-u1-tooling/) — firmware patching and RFID
+- [Snapmaker U1 Tooling](/page/snapmaker-u1-tooling/) — firmware patching and RFID
   diagnostics for the printer all of the above comes off, plus an iOS app that writes
   OpenSpool NFC spool tags.
 

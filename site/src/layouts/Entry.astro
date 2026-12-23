@@ -34,6 +34,7 @@ const { Content } = await render(entry);
     <div class="section-wrap">
       <article class="content">
         <Content />
+        <slot />
         {tags.length > 0 && (
           <div class="tag-list">{tags.map((tag) => <a href={`/tags/${tagSlug(tag)}/`} class="tag">{tag}</a>)}</div>
         )}

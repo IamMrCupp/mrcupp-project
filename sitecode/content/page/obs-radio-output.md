@@ -2,6 +2,12 @@
 title: obs-radio-output
 subtitle: Stream straight to internet radio from OBS
 comments: false
+project:
+  group: music
+  order: 2
+  summary: "a native OBS plugin that streams straight to Icecast/SHOUTcast. Public beta on macOS, Linux, and Windows."
+  status: "Public beta"
+  menu: true
 ---
 
 ### Links

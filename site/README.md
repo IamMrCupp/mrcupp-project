@@ -36,10 +36,27 @@ The browser check opens every page at phone and desktop width and looks for acce
 
 ## Where things are
 
+- `src/data/home.json` — the words on the homepage
 - `src/data/site.ts` — the menu, social links and site title
 - `src/lib/feeds.ts` — what goes in the RSS feeds
 - `src/styles/theme.css` — colors, type and layout
 - `src/layouts/`, `src/components/` — page templates
+
+## Projects
+
+Add a `project` block to a page's front matter, and it shows up on the Projects page:
+
+```yaml
+project:
+  group: streaming # from src/data/project-groups.json
+  order: 1
+  summary: "one or two sentences"
+  status: "Public beta" # optional; only what the page itself says
+  featured: 1 # optional; puts it on the homepage, in this position
+  menu: true # optional; puts it in the Projects menu
+```
+
+A project with a repo but no page goes in `src/data/projects-elsewhere.json`. Until the cutover, Hugo's list in `sitecode/content/page/projects.md` is still typed by hand, so add it there too. The parity check fails if the two disagree.
 
 ## Embeds
 

@@ -1,6 +1,8 @@
 ---
-import { menu, site } from '../data/site';
+import { site } from '../data/site';
+import { getMenu } from '../lib/projects';
 
+const menu = await getMenu();
 const here = Astro.url.pathname;
 ---
 

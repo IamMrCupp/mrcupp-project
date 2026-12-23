@@ -43,3 +43,6 @@ export function openingHtml(html, words = 70) {
   }
   return html;
 }
+
+/** Curly quotes for text that doesn't go through Markdown, so it matches the text that does. */
+export const curly = (text) => text.replace(/"([^"]*)"/g, '“$1”').replace(/'/g, '’');

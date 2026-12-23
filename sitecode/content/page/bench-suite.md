@@ -2,6 +2,10 @@
 title: bench-suite
 subtitle: One install for the whole repair bench
 comments: false
+project:
+  group: electronics
+  order: 5
+  summary: "one install for all four: a signed apt repo, a Homebrew tap, and a setup command that wires them to each other."
 ---
 
 ### Links

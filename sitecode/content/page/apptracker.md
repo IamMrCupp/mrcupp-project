@@ -2,6 +2,10 @@
 title: apptracker
 subtitle: Job-hunt tracking that lives in your cluster, not a browser tab
 comments: false
+project:
+  group: tools
+  order: 2
+  summary: "self-hosted job-hunt tracking that lives in your cluster instead of one browser's local storage."
 ---
 
 ### Links
