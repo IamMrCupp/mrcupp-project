@@ -138,6 +138,7 @@ Thumbs.db
 ### Hugo ###
 # Generated files by hugo
 public/
+!site/public/
 resources/_gen/
 assets/jsconfig.json
 hugo_stats.json

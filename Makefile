@@ -39,11 +39,9 @@ dev:
 	@COMPOSE_DOCKER_CLI_BUILD=1 IMAGE=${DEV_LOCAL_IMAGE} docker-compose -f docker-compose.yaml up --build --force-recreate
 
 # run unit tests
-.PHONY: build-test unit-test test
-unit-test:
-	@docker --context default build --progress plain --target test .
-
-test: unit-test
+.PHONY: test
+test:
+	@cd site && npm ci && npm test
 
 
 # build production image

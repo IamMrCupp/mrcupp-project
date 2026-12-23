@@ -1,32 +1,26 @@
-[![CircleCI](https://circleci.com/gh/IamMrCupp/mrcupp-project/tree/master.svg?style=svg)](https://circleci.com/gh/IamMrCupp/mrcupp-project/tree/master)
-
 # IamMrCupp - Website Project
 
 This is my personal and professional website. My career and hobbies almost always overlap in many areas.
 
-The site is currently utilizing Hugo for page generation  All the pages are defined via Markdown.
+It's an [Astro](https://astro.build/) site served by nginx, and it lives in [`site/`](site/README.md). All the posts and pages are Markdown.
 
-An Astro version is being built in [`site/`](site/README.md). It isn't live yet.
-There are many custom shortcode generators in various places on the site. There are likely some other custom hacks that I have done to the system to get what I need done in the framework.
+`sitecode/` is the old Hugo version. Nothing uses it — it's only here in case I need to go back.
 
+### Local development
 
-### Local Development:
-- You can work on things without having to build the local image. It requires just running a few commands:
 ```
-# checkout the repo
-gh repo clone iammrcupp/mrcupp-project
-
-# ensure the module are up-to-date - runs in sitecode directory
-cd mrcupp-project/sitecode
-hugo mod get -u ./...
-
-# run the local server
-cd ..
-hugo server -D --minify --gc --enableGitInfo --source ./sitecode/
+gh repo clone IamMrCupp/mrcupp-project
+cd mrcupp-project/site
+npm ci
+npm run dev
 ```
 
-### Production:
+### Production
+
 - PRs are REQUIRED for all changes
-- Container image generation is performed via CircleCI workflow
-- Package lives in ghcr.io
-- Rollout is managed via GitOps process using flux-cd for k8s
+- Merging the release PR tags a version, and GitHub Actions builds the image and pushes it to ghcr.io
+- Flux sees the new image and rolls it out to k8s
+
+### Going back to an older version
+
+Revert the PR and release. The revert has to be a `fix:` or `feat:` commit, or no release gets cut.
