@@ -4,8 +4,6 @@ This is my personal and professional website. My career and hobbies almost alway
 
 It's an [Astro](https://astro.build/) site served by nginx, and it lives in [`site/`](site/README.md). All the posts and pages are Markdown.
 
-`sitecode/` is the old Hugo version. Nothing uses it — it's only here in case I need to go back.
-
 ### Local development
 
 ```
