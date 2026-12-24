@@ -1,5 +1,31 @@
 # Changelog
 
+## [1.17.0](https://github.com/IamMrCupp/mrcupp-project/compare/v1.16.0...v1.17.0) (2026-12-24)
+
+
+### Features
+
+* **site:** edit posts and pages in the browser at /admin/ ([05832e1](https://github.com/IamMrCupp/mrcupp-project/commit/05832e1552af1c4d609f54771811bb8a520f59bf))
+* **site:** edit posts and pages in the browser at /admin/ ([503bcd0](https://github.com/IamMrCupp/mrcupp-project/commit/503bcd044d9aa100c7fa79b8d7932dde7dc6123f))
+
+
+### Bug Fixes
+
+* **build:** build the image in make dev instead of pulling it ([f8ad1e1](https://github.com/IamMrCupp/mrcupp-project/commit/f8ad1e1152e3a95581be644d5baad1b1332b089a))
+* **build:** build the image in make dev instead of pulling it ([c6c3181](https://github.com/IamMrCupp/mrcupp-project/commit/c6c31813b59a85f5a9d48ee7e6d12b994cc966ae))
+* **site:** refuse odd spellings of the editor's address ([2413b4d](https://github.com/IamMrCupp/mrcupp-project/commit/2413b4d31b0fce0d7bb695643d2ef581ec175e95))
+
+
+### Tests
+
+* **site:** wait for each entry to open in the editor check ([be2bbe2](https://github.com/IamMrCupp/mrcupp-project/commit/be2bbe28b3143324f139be468040a965a370255f))
+
+
+### CI
+
+* **site:** publish on every merge to master ([5ad1229](https://github.com/IamMrCupp/mrcupp-project/commit/5ad1229877ceabe5891ce94b12af1af0f22918c7))
+* **site:** publish on every merge to master ([f1d5dae](https://github.com/IamMrCupp/mrcupp-project/commit/f1d5dae02c92ef6585e2e40cd9f4dcebcc253d71))
+
 ## [1.16.0](https://github.com/IamMrCupp/mrcupp-project/compare/v1.15.0...v1.16.0) (2026-12-23)
 
 
